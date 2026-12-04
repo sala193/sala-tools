@@ -574,9 +574,11 @@
         <span class="step-hint">單選</span>
       </div>
       <div class="chip-group" id="serviceGroup">
-        <button type="button" class="chip" data-service="buy">買房</button>
-        <button type="button" class="chip" data-service="sell">賣房</button>
+        <button type="button" class="chip" data-service="viewing">帶看</button>
         <button type="button" class="chip" data-service="valuation">估價</button>
+        <button type="button" class="chip" data-service="rent">租屋</button>
+        <button type="button" class="chip" data-service="consult">諮詢</button>
+        <button type="button" class="chip" data-service="deal">成交</button>
       </div>
     </section>
 
@@ -653,17 +655,25 @@
 
     // 開頭與結尾（服務項目由業務先選好）：句子都很短，再和客戶點選的感受組合
     const SERVICES = {
-      buy: {
+      viewing: {
         openings: ["找蔡莎拉帶看買房，", "請蔡莎拉帶看房子，", "這次看房遇到蔡莎拉，", "看房由蔡莎拉協助，", "買房找了蔡莎拉協助，", "這次是蔡莎拉帶我看房，"],
         closings: ["推薦給正在找房的朋友。", "找房推薦找莎拉。", "值得推薦。", "有找房需求的朋友可以找她。", "推薦給想買房的人。", "看房有她協助很安心。"]
-      },
-      sell: {
-        openings: ["房子委託蔡莎拉出售，", "賣房找蔡莎拉處理，", "這次賣房由蔡莎拉協助，", "賣房過程有蔡莎拉幫忙，", "請蔡莎拉協助賣房，", "賣房的事交給蔡莎拉，"],
-        closings: ["賣房推薦找莎拉。", "值得推薦。", "推薦給有賣屋計畫的朋友。", "要賣房子可以找她。", "賣房有她協助很放心。", "推薦給想賣房的朋友。"]
       },
       valuation: {
         openings: ["請蔡莎拉評估房價，", "找蔡莎拉做房屋估價，", "請蔡莎拉幫忙估價，", "房子價值請蔡莎拉評估，", "想知道房價請蔡莎拉估價，", "這次請蔡莎拉做估價，"],
         closings: ["想知道房價推薦找莎拉。", "值得推薦。", "推薦給想了解房價的朋友。", "有估價需求可以找她。", "估價有她協助很安心。", "推薦給想了解房子價值的人。"]
+      },
+      rent: {
+        openings: ["找蔡莎拉處理租屋，", "租屋請蔡莎拉協助，", "租屋遇到蔡莎拉，", "這次租屋由蔡莎拉協助，", "找租屋時認識蔡莎拉，", "租屋的事請蔡莎拉幫忙，"],
+        closings: ["租屋推薦找莎拉。", "值得推薦。", "推薦給正在找租屋的朋友。", "有租屋需求的朋友可以找她。", "推薦給想找房子租的人。", "租屋有她協助很放心。"]
+      },
+      consult: {
+        openings: ["找蔡莎拉請教行情與貸款，", "向蔡莎拉諮詢買賣問題，", "請蔡莎拉解答房市疑問，", "向蔡莎拉詢問房市行情，", "有房產問題請教蔡莎拉，", "這次諮詢了蔡莎拉，"],
+        closings: ["有疑問找莎拉聊聊很有幫助。", "值得推薦。", "推薦給想了解房市的朋友。", "有房產疑問可以找她。", "推薦給想問清楚再決定的人。", "聊過之後比較有方向。"]
+      },
+      deal: {
+        openings: ["感謝蔡莎拉協助完成買賣，", "從看房到交屋有蔡莎拉協助，", "這次買賣有蔡莎拉協助，", "這次交易由蔡莎拉協助完成，", "買賣過程有蔡莎拉幫忙，", "謝謝蔡莎拉協助這次買賣，"],
+        closings: ["值得推薦。", "未來有需求還會找莎拉。", "推薦給親友。", "之後有需要還會再找她。", "會推薦給身邊的朋友。", "很開心有她協助。"]
       }
     };
 
@@ -782,7 +792,7 @@
     const custEls = () => document.querySelectorAll(".cust-part");
 
     // 網址：?store=jianguo（建國捷運店）或 ?store=fengming（鳳鳴站前店）。
-    // 另外可加 &service=buy|sell|valuation 先選好服務項目（可省略，客戶自己選）
+    // 另外可加 &service=viewing|valuation|rent|consult|deal 先選好服務項目（可省略，客戶自己選）
     function initFromURL() {
       const params = new URLSearchParams(window.location.search);
       const s = (params.get("store") || "").toLowerCase();
@@ -790,7 +800,7 @@
       else if (s === "jianguo" || s === "jg") selectedStore = "jianguo";
 
       const v = (params.get("service") || "").toLowerCase();
-      const serviceAlias = { viewing: "buy", valuation: "valuation", sell: "sell", buy: "buy" };
+      const serviceAlias = { viewing: "viewing", buy: "viewing", valuation: "valuation", sell: "valuation", rent: "rent", consult: "consult", deal: "deal" };
       if (serviceAlias[v]) selectedService = serviceAlias[v];
 
       // 有門市就直接給客戶；沒帶門市才出現備用的選門市
