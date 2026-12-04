@@ -488,6 +488,14 @@
     textarea::placeholder { color: #a8a29e; }
 
     #charCount { white-space: nowrap; }
+
+    .cat-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin: 12px 0 6px;
+    }
+    .cat-label:first-child { margin-top: 0; }
 </style>
 </head>
 <body>
@@ -540,20 +548,9 @@
     <section class="card cust-part" id="tagCard">
       <div class="step-header">
         <h2 class="step-title"><span class="step-num">1</span>最讓您有感的地方</h2>
-        <span class="step-hint">可複選 1～5 項</span>
+        <span class="step-hint">可複選 1～10 項</span>
       </div>
-      <div class="chip-group" id="tagGroup">
-        <button type="button" class="chip tag-chip" data-tag="kind">親切</button>
-        <button type="button" class="chip tag-chip" data-tag="caring">貼心</button>
-        <button type="button" class="chip tag-chip" data-tag="pro">專業</button>
-        <button type="button" class="chip tag-chip" data-tag="comm">好溝通</button>
-        <button type="button" class="chip tag-chip" data-tag="fast">回覆快</button>
-        <button type="button" class="chip tag-chip" data-tag="clear">說明清楚</button>
-        <button type="button" class="chip tag-chip" data-tag="taigi">台語</button>
-        <button type="button" class="chip tag-chip" data-tag="mandarin">國語</button>
-        <button type="button" class="chip tag-chip" data-tag="market">行情</button>
-        <button type="button" class="chip tag-chip" data-tag="here">這裡</button>
-      </div>
+      <div id="tagGroup"></div>
     </section>
 
     <section class="card cust-part" id="draftCard">
@@ -562,7 +559,7 @@
         <button type="button" class="shuffle-btn" id="shuffleBtn">🎲 換個說法</button>
       </div>
 
-      <textarea id="reviewText" aria-label="評論內容" placeholder="請先在上面點選 1～5 項最有感的地方，這裡會自動整理成一小段話。"></textarea>
+      <textarea id="reviewText" aria-label="評論內容" placeholder="請先在上面點選 1～10 項最有感的地方，這裡會自動整理成一小段話。"></textarea>
 
       <div class="edit-note">
         <span>💡 建議再加一句您自己的經驗（例如看了幾間、哪件事印象最深）</span>
@@ -649,31 +646,81 @@
       }
     };
 
-    // 客戶點選的感受 → 一小段話（沒選到的不會出現；多個說法輪流換）
-    const TAG_ORDER = ["kind", "caring", "pro", "comm", "fast", "clear", "language", "market", "here"];
-    const TAG_PHRASES = {
-      kind: ["人很親切", "待人親切", "態度親切"],
-      caring: ["服務貼心", "做事貼心", "處處貼心"],
-      pro: ["很專業", "專業度夠", "做事專業"],
-      comm: ["很好溝通", "溝通很順暢", "溝通起來很輕鬆"],
-      fast: ["回覆很快", "訊息回得很即時", "聯絡都很快回覆"],
-      clear: ["說明很清楚", "解說得很仔細", "流程講得很清楚"],
-      here: (area) => [`對${area}這一帶很熟`, `很了解${area}在地`, `熟悉${area}這一帶`],
-      market: ["對行情很熟", "行情掌握得很清楚", "行情很清楚"],
-      taigi: ["台語溝通很自然", "台語也能順暢溝通", "講台語也能溝通無礙"],
-      mandarin: ["國語溝通很清楚", "國語溝通很順暢", "國語溝通沒問題"],
-      both: ["台語國語都能溝通", "台語、國語都能溝通", "台語國語溝通都沒問題"]
-    };
+    // 客戶點選的「真實感受」：25 個、分 5 類。每個選項都是客戶自己才知道的具體經驗，
+    // 沒選到的不會出現；每個選項有 3 種說法輪流換。
+    const CATS = [
+      { key: "attitude", label: "服務態度" },
+      { key: "pro", label: "專業說明" },
+      { key: "comm", label: "溝通" },
+      { key: "local", label: "在地熟悉" },
+      { key: "process", label: "服務過程" }
+    ];
+    const TAGS = [
+      { key: "kind", cat: "attitude", label: "親切", p: ["人很親切", "待人親切", "態度親切"] },
+      { key: "caring", cat: "attitude", label: "貼心", p: ["服務貼心", "做事貼心", "處處貼心"] },
+      { key: "patient", cat: "attitude", label: "有耐心", p: ["很有耐心", "耐心回答問題", "不厭其煩地解答"] },
+      { key: "sincere", cat: "attitude", label: "真誠", p: ["態度真誠", "待人真誠", "講話很誠懇"] },
+      { key: "nopressure", cat: "attitude", label: "沒壓力", p: ["看屋沒有壓力", "整個過程沒有壓力", "相處起來沒有壓力"] },
+
+      { key: "pro", cat: "pro", label: "專業", p: ["很專業", "專業度夠", "做事專業"] },
+      { key: "clear", cat: "pro", label: "說明清楚", p: ["說明很清楚", "解說得很仔細", "流程講得很清楚"] },
+      { key: "house", cat: "pro", label: "屋況講仔細", p: ["屋況解說很仔細", "屋況細節都有提醒", "屋況優缺點講得很實在"] },
+      { key: "objective", cat: "pro", label: "建議客觀", p: ["建議客觀中肯", "給的建議很中肯", "分析客觀實在"] },
+      { key: "taxloan", cat: "pro", label: "稅務貸款懂", p: ["稅務貸款問題都能解答", "稅務貸款都有說明", "貸款與稅務問題都能回答"] },
+      { key: "title", cat: "pro", label: "產權交代清楚", p: ["產權資料交代得很清楚", "產權說明很仔細", "產權狀況講得很明白"] },
+
+      { key: "comm", cat: "comm", label: "好溝通", p: ["很好溝通", "溝通很順暢", "溝通起來很輕鬆"] },
+      { key: "fast", cat: "comm", label: "回覆快", p: ["回覆很快", "訊息回得很即時", "聯絡都很快回覆"] },
+      { key: "listen", cat: "comm", label: "會傾聽", p: ["願意傾聽需求", "會仔細聽我們的需求", "很認真聽需求"] },
+      { key: "taigi", cat: "comm", label: "台語", p: ["台語溝通很自然", "台語也能順暢溝通", "講台語也能溝通無礙"] },
+      { key: "mandarin", cat: "comm", label: "國語", p: ["國語溝通很清楚", "國語溝通很順暢", "國語溝通沒問題"] },
+
+      { key: "market", cat: "local", label: "行情", p: ["對行情很熟", "行情掌握得很清楚", "行情很清楚"] },
+      { key: "here", cat: "local", label: "這裡", p: (area) => [`對${area}這一帶很熟`, `很了解${area}在地`, `熟悉${area}這一帶`] },
+      { key: "community", cat: "local", label: "社區很熟", p: ["對社區狀況很熟", "社區細節都清楚", "很熟悉社區環境"] },
+
+      { key: "schedule", cat: "process", label: "配合時間", p: ["約看時間很配合", "看屋時間配合度高", "時間配合得很好"] },
+      { key: "manyviews", cat: "process", label: "帶看多間", p: ["帶我看了不少間", "陪我們多看了幾間", "帶看了好幾間"] },
+      { key: "bargain", cat: "process", label: "幫忙議價", p: ["幫忙議價很用心", "議價時很站在我們這邊", "協助議價很盡力"] },
+      { key: "accompany", cat: "process", label: "全程陪伴", p: ["全程陪伴", "一路陪伴到最後", "過程中一直有陪伴"] },
+      { key: "followup", cat: "process", label: "後續關心", p: ["成交後還有關心", "後續也很關心", "事後還主動關心"] },
+      { key: "trust", cat: "process", label: "值得信任", p: ["讓人很信任", "值得信任", "很可靠"] }
+    ];
+    // 台語、國語一起選 → 合成一句
+    const BOTH_LANG = ["台語國語溝通都沒問題", "台語、國語都能溝通", "台語國語都能聊"];
+
+    // 依分類產生選項按鈕
+    function buildTagChips() {
+      const box = document.getElementById("tagGroup");
+      CATS.forEach((c) => {
+        const label = document.createElement("div");
+        label.className = "cat-label";
+        label.textContent = c.label;
+        const group = document.createElement("div");
+        group.className = "chip-group";
+        TAGS.filter((x) => x.cat === c.key).forEach((x) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "chip tag-chip";
+          b.dataset.tag = x.key;
+          b.textContent = x.label;
+          group.appendChild(b);
+        });
+        box.appendChild(label);
+        box.appendChild(group);
+      });
+    }
 
     // State
     let selectedStore = null;
     let selectedService = null;
     let selectedTags = [];
     let variantIndex = 0;
-    const MAX_TAGS = 5;
+    const MAX_TAGS = 10;
 
     // DOM Elements
     const $ = (id) => document.getElementById(id);
+    buildTagChips();
     const storeBtns = document.querySelectorAll(".store-btn");
     const serviceBtns = document.querySelectorAll("#serviceGroup .chip");
     const tagBtns = document.querySelectorAll("#tagGroup .chip");
@@ -742,25 +789,28 @@
       const store = STORES[selectedStore];
       const service = SERVICES[selectedService];
       const chosen = new Set(selectedTags);
+      const bothLang = chosen.has("taigi") && chosen.has("mandarin");
 
-      // 台語、國語都選 → 合成一句
-      const keys = TAG_ORDER.filter((k) => k !== "language" ? chosen.has(k) : (chosen.has("taigi") || chosen.has("mandarin")));
-      const parts = keys.map((k, idx) => {
-        let list;
-        if (k === "language") {
-          list = chosen.has("taigi") && chosen.has("mandarin") ? TAG_PHRASES.both
-            : chosen.has("taigi") ? TAG_PHRASES.taigi : TAG_PHRASES.mandarin;
-        } else if (k === "here") {
-          list = TAG_PHRASES.here(store.area);
-        } else {
-          list = TAG_PHRASES[k];
-        }
-        return pick(list, variantIndex + idx);
+      let idx = 0;
+      const clauses = [];
+      CATS.forEach((c) => {
+        const phrases = [];
+        TAGS.filter((x) => x.cat === c.key && chosen.has(x.key)).forEach((x) => {
+          if (bothLang && x.key === "mandarin") return;           // 已合併進台語那一句
+          const list = bothLang && x.key === "taigi" ? BOTH_LANG
+            : typeof x.p === "function" ? x.p(store.area) : x.p;
+          phrases.push(pick(list, variantIndex + idx));
+          idx += 1;
+        });
+        if (phrases.length) clauses.push(phrases.join("、"));
       });
 
+      const body = clauses.length > 3
+        ? clauses.slice(0, 3).join("，") + "。" + clauses.slice(3).join("，")
+        : clauses.join("，");
       const opening = pick(service.openings, variantIndex);
       const closing = pick(service.closings, variantIndex + 1);
-      reviewTextarea.value = `${opening}${parts.join("，")}，${closing}`;
+      reviewTextarea.value = `${opening}${body}，${closing}`;
       updateCharCount();
     }
 
@@ -839,7 +889,7 @@
           btn.classList.remove("active");
         } else {
           if (selectedTags.length >= MAX_TAGS) {
-            showToast("最多選 5 項，句子最自然！");
+            showToast("最多選 10 項囉！");
             return;
           }
           selectedTags.push(tag);
