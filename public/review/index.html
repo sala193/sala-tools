@@ -578,7 +578,7 @@
     <section class="card cust-part" id="tagCard">
       <div class="step-header">
         <h2 class="step-title"><span class="step-num">1</span>最讓您有感的地方</h2>
-        <span class="step-hint">請選 4～10 項</span>
+        <span class="step-hint">請選 4～6 項</span>
       </div>
       <div id="tagGroup"></div>
     </section>
@@ -763,7 +763,7 @@
       };
     }
     let seed = newSeed();
-    const MAX_TAGS = 10;
+    const MAX_TAGS = 6;    // 最多 6 項：句子才不會太長
     const MIN_TAGS = 4;   // 至少選 4 項：句子才夠不一樣，也更貼近客戶真實經驗
 
     // DOM Elements
@@ -965,7 +965,7 @@ ${customerLink()}`;
           btn.classList.remove("active");
         } else {
           if (selectedTags.length >= MAX_TAGS) {
-            showToast("最多選 10 項囉！");
+            showToast("最多選 6 項囉！");
             return;
           }
           selectedTags.push(tag);
