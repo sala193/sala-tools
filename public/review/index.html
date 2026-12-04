@@ -528,16 +528,15 @@
   <div class="container">
     <!-- Hero（客戶看到的開頭；業務設定階段先藏起來） -->
     <header class="hero cust-part" id="hero">
-      <div class="badge">🏠 永慶不動產｜蔡莎拉（莎拉）</div>
+      <div class="badge" id="storeBadge">🏠 永慶不動產｜蔡莎拉（莎拉）</div>
       <h1>感謝您給莎拉服務的機會！</h1>
       <p>點選最有感的地方，10 秒即可完成 Google 評論鼓勵 💛</p>
     </header>
 
-    <!-- 業務先設定（網址有帶 store、service 就會自動略過） -->
+    <!-- 沒帶 store 網址時才出現的備用選門市（正常是用單店網址，客戶看不到） -->
     <section class="card setup-part" id="storeCard">
       <div class="step-header">
         <h2 class="step-title"><span class="step-num step-set">設</span>選擇門市</h2>
-        <span class="step-hint">業務先設定</span>
       </div>
       <div class="store-grid">
         <button type="button" class="store-btn" data-store="jianguo">
@@ -551,33 +550,22 @@
       </div>
     </section>
 
-    <section class="card setup-part" id="serviceCard">
+    <!-- 客戶操作區 -->
+    <section class="card cust-part" id="serviceCard">
       <div class="step-header">
-        <h2 class="step-title"><span class="step-num step-set">設</span>今天的服務項目</h2>
-        <span class="step-hint">業務先設定・單選</span>
+        <h2 class="step-title"><span class="step-num">1</span>今天的服務項目</h2>
+        <span class="step-hint">單選</span>
       </div>
       <div class="chip-group" id="serviceGroup">
-        <button type="button" class="chip" data-service="viewing">🏠 帶看買房</button>
-        <button type="button" class="chip" data-service="valuation">💰 賣屋／估價</button>
-        <button type="button" class="chip" data-service="rent">🔑 租屋服務</button>
-        <button type="button" class="chip" data-service="consult">💬 行情／貸款諮詢</button>
-        <button type="button" class="chip" data-service="deal">🤝 成交／回訪</button>
+        <button type="button" class="chip" data-service="buy">買房</button>
+        <button type="button" class="chip" data-service="sell">賣房</button>
+        <button type="button" class="chip" data-service="valuation">估價</button>
       </div>
     </section>
 
-    <div class="setup-part" id="handoffWrap">
-      <button type="button" class="btn-primary" id="handoffBtn">設定好了，交給客戶 ▶</button>
-      <div class="secondary-actions">
-        <button type="button" class="btn-secondary" id="copyLinkBtn">複製客戶連結</button>
-        <button type="button" class="btn-secondary" id="lineShareBtn">用 LINE 傳給客戶</button>
-      </div>
-      <p class="setup-note">選好門市和服務項目後：<br />在客戶面前操作，按「交給客戶」；要傳給客戶自己填，按下面兩顆。</p>
-    </div>
-
-    <!-- 客戶操作區 -->
     <section class="card cust-part" id="tagCard">
       <div class="step-header">
-        <h2 class="step-title"><span class="step-num">1</span>最讓您有感的地方</h2>
+        <h2 class="step-title"><span class="step-num">2</span>最讓您有感的地方</h2>
         <span class="step-hint">請選 4～6 項</span>
       </div>
       <div id="tagGroup"></div>
@@ -585,10 +573,10 @@
 
     <section class="card cust-part" id="draftCard">
       <div class="step-header">
-        <h2 class="step-title"><span class="step-num">2</span>您的評論心得</h2>
+        <h2 class="step-title"><span class="step-num">3</span>您的評論心得</h2>
       </div>
 
-      <textarea id="reviewText" aria-label="評論內容" placeholder="請先在上面點選至少 4 項最有感的地方，這裡會自動整理成一小段話。"></textarea>
+      <textarea id="reviewText" aria-label="評論內容" placeholder="請先選服務項目，再點選至少 4 項最有感的地方，這裡會自動整理成一小段話。"></textarea>
 
       <div class="big-actions">
         <button type="button" class="btn-big" id="shuffleBtn">換個說法</button>
@@ -648,25 +636,17 @@
 
     // 開頭與結尾（服務項目由業務先選好）：句子都很短，再和客戶點選的感受組合
     const SERVICES = {
-      viewing: {
+      buy: {
         openings: ["找蔡莎拉帶看買房，", "請蔡莎拉帶看房子，", "這次看房遇到蔡莎拉，", "看房由蔡莎拉協助，", "買房找了蔡莎拉協助，", "這次是蔡莎拉帶我看房，"],
         closings: ["推薦給正在找房的朋友。", "找房推薦找莎拉。", "值得推薦。", "有找房需求的朋友可以找她。", "推薦給想買房的人。", "看房有她協助很安心。"]
       },
+      sell: {
+        openings: ["房子委託蔡莎拉出售，", "賣房找蔡莎拉處理，", "這次賣房由蔡莎拉協助，", "賣房過程有蔡莎拉幫忙，", "請蔡莎拉協助賣房，", "賣房的事交給蔡莎拉，"],
+        closings: ["賣房推薦找莎拉。", "值得推薦。", "推薦給有賣屋計畫的朋友。", "要賣房子可以找她。", "賣房有她協助很放心。", "推薦給想賣房的朋友。"]
+      },
       valuation: {
-        openings: ["請蔡莎拉評估賣屋行情，", "找蔡莎拉聊賣屋與估價，", "賣屋找蔡莎拉評估，", "房子委託蔡莎拉評估價格，", "賣房前請蔡莎拉幫忙評估，", "這次賣屋諮詢了蔡莎拉，"],
-        closings: ["賣屋推薦先找莎拉聊聊。", "值得推薦。", "推薦給有賣屋計畫的朋友。", "要賣房子可以先找她聊。", "推薦給想了解房價的人。", "有賣屋需求值得一談。"]
-      },
-      rent: {
-        openings: ["找蔡莎拉處理租屋，", "租屋請蔡莎拉協助，", "租屋遇到蔡莎拉，", "這次租屋由蔡莎拉協助，", "找租屋時認識蔡莎拉，", "租屋的事請蔡莎拉幫忙，"],
-        closings: ["租屋推薦找莎拉。", "值得推薦。", "推薦給正在找租屋的朋友。", "有租屋需求的朋友可以找她。", "推薦給想找房子租的人。", "租屋有她協助很放心。"]
-      },
-      consult: {
-        openings: ["找蔡莎拉請教行情與貸款，", "向蔡莎拉諮詢買賣問題，", "請蔡莎拉解答房市疑問，", "向蔡莎拉詢問房市行情，", "有房產問題請教蔡莎拉，", "這次諮詢了蔡莎拉，"],
-        closings: ["有疑問找莎拉聊聊很有幫助。", "值得推薦。", "推薦給想了解房市的朋友。", "有房產疑問可以找她。", "推薦給想問清楚再決定的人。", "聊過之後比較有方向。"]
-      },
-      deal: {
-        openings: ["感謝蔡莎拉協助完成買賣，", "從看房到交屋有蔡莎拉協助，", "這次買賣有蔡莎拉協助，", "這次交易由蔡莎拉協助完成，", "買賣過程有蔡莎拉幫忙，", "謝謝蔡莎拉協助這次買賣，"],
-        closings: ["值得推薦。", "未來有需求還會找莎拉。", "推薦給親友。", "之後有需要還會再找她。", "會推薦給身邊的朋友。", "很開心有她協助。"]
+        openings: ["請蔡莎拉評估房價，", "找蔡莎拉做房屋估價，", "請蔡莎拉幫忙估價，", "房子價值請蔡莎拉評估，", "想知道房價請蔡莎拉估價，", "這次請蔡莎拉做估價，"],
+        closings: ["想知道房價推薦找莎拉。", "值得推薦。", "推薦給想了解房價的朋友。", "有估價需求可以找她。", "估價有她協助很安心。", "推薦給想了解房子價值的人。"]
       }
     };
 
@@ -784,7 +764,8 @@
     const setupEls = () => document.querySelectorAll(".setup-part");
     const custEls = () => document.querySelectorAll(".cust-part");
 
-    // 網址參數：?store=jianguo|fengming（單店連結）、&service=viewing|valuation|rent|consult|deal（可省略）
+    // 網址：?store=jianguo（建國捷運店）或 ?store=fengming（鳳鳴站前店）。
+    // 另外可加 &service=buy|sell|valuation 先選好服務項目（可省略，客戶自己選）
     function initFromURL() {
       const params = new URLSearchParams(window.location.search);
       const s = (params.get("store") || "").toLowerCase();
@@ -792,20 +773,12 @@
       else if (s === "jianguo" || s === "jg") selectedStore = "jianguo";
 
       const v = (params.get("service") || "").toLowerCase();
-      const serviceAlias = { buy: "viewing", sell: "valuation" };
-      const sv = serviceAlias[v] || v;
-      if (SERVICES[sv]) selectedService = sv;
+      const serviceAlias = { viewing: "buy", valuation: "valuation", sell: "sell", buy: "buy" };
+      if (serviceAlias[v]) selectedService = serviceAlias[v];
 
-      const storeFixed = !!selectedStore;
-      const serviceFixed = !!selectedService;
-      const needSetup = !storeFixed || !serviceFixed;
-
-      // 已經由網址決定的項目，不再讓客戶看到
-      show($("storeCard"), !storeFixed);
-      show($("serviceCard"), !serviceFixed);
-      show($("handoffWrap"), needSetup);
-      // 需要業務設定時，客戶操作區先藏起來
-      custEls().forEach((el) => show(el, !needSetup));
+      // 有門市就直接給客戶；沒帶門市才出現備用的選門市
+      show($("storeCard"), !selectedStore);
+      custEls().forEach((el) => show(el, !!selectedStore));
       updateStoreUI();
       updateServiceUI();
     }
@@ -814,6 +787,7 @@
       storeBtns.forEach((btn) => btn.classList.toggle("active", btn.dataset.store === selectedStore));
       const url = selectedStore ? STORES[selectedStore].url : "#";
       overlayGoBtn.href = url;
+      if (selectedStore) $("storeBadge").textContent = `🏠 永慶不動產 ${STORES[selectedStore].short}｜蔡莎拉`;
     }
 
     function updateServiceUI() {
@@ -870,6 +844,11 @@
       updateCharCount();
     }
 
+    // 還缺什麼就提醒什麼
+    function needMsg() {
+      return !selectedService ? "請先選服務項目" : "請先點選至少 4 項最有感的地方";
+    }
+
     function updateCharCount() {}   // 已拿掉字數顯示，保留空函式避免改動其他呼叫處
 
     function showToast(msg) {
@@ -914,6 +893,8 @@
       btn.addEventListener("click", () => {
         selectedStore = btn.dataset.store;
         updateStoreUI();
+        show($("storeCard"), false);
+        custEls().forEach((el) => show(el, true));
         generateDraft();
       });
     });
@@ -924,37 +905,6 @@
         updateServiceUI();
         generateDraft();
       });
-    });
-
-    // 給客戶的連結：已經把門市、服務項目帶進網址
-    function setupReady() {
-      if (!selectedStore) { showToast("請先選門市"); return false; }
-      if (!selectedService) { showToast("請先選服務項目"); return false; }
-      return true;
-    }
-    function customerLink() {
-      return `${location.origin}${location.pathname}?store=${selectedStore}&service=${selectedService}`;
-    }
-
-    $("copyLinkBtn").addEventListener("click", async () => {
-      if (!setupReady()) return;
-      const ok = await copyText(customerLink());
-      showToast(ok ? "✅ 已複製客戶連結，可貼到 LINE 傳給客戶" : "複製失敗，請改用「用 LINE 傳給客戶」");
-    });
-
-    $("lineShareBtn").addEventListener("click", () => {
-      if (!setupReady()) return;
-      const msg = `感謝您給莎拉服務的機會！點一下勾選感受，10 秒輕鬆完成 Google 評論鼓勵：
-${customerLink()}`;
-      window.open("https://line.me/R/msg/text/?" + encodeURIComponent(msg), "_blank");
-    });
-
-    // 業務設定好 → 收起設定、交給客戶
-    $("handoffBtn").addEventListener("click", () => {
-      if (!setupReady()) return;
-      setupEls().forEach((el) => show(el, false));
-      custEls().forEach((el) => show(el, true));
-      window.scrollTo({ top: 0 });
     });
 
     tagBtns.forEach((btn) => {
@@ -976,7 +926,7 @@ ${customerLink()}`;
     });
 
     shuffleBtn.addEventListener("click", () => {
-      if (selectedTags.length < MIN_TAGS) { showToast("請先點選至少 4 項最有感的地方"); return; }
+      if (!selectedService || selectedTags.length < MIN_TAGS) { showToast(needMsg()); return; }
       seed = newSeed();
       generateDraft();
       showToast("已為您換一種說法 ✨");
@@ -984,7 +934,7 @@ ${customerLink()}`;
 
     // 自由修改：游標跳到文字最後面，客戶直接補一句自己的經驗
     $("editBtn").addEventListener("click", () => {
-      if (selectedTags.length < MIN_TAGS) { showToast("請先點選至少 4 項最有感的地方"); return; }
+      if (!selectedService || selectedTags.length < MIN_TAGS) { showToast(needMsg()); return; }
       reviewTextarea.focus();
       const end = reviewTextarea.value.length;
       reviewTextarea.setSelectionRange(end, end);
@@ -994,7 +944,7 @@ ${customerLink()}`;
 
     copyAndGoBtn.addEventListener("click", async () => {
       const text = reviewTextarea.value.trim();
-      if (!text) { showToast("請先點選至少 4 項最有感的地方"); return; }
+      if (!text) { showToast(needMsg()); return; }
       const targetUrl = STORES[selectedStore].url;
       await copyText(text);
 
