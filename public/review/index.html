@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>蔡莎拉｜永慶不動產 服務回饋小助手</title>
+  <meta name="description" content="感謝您給莎拉服務的機會！點一下勾選感受，10 秒輕鬆完成 Google 評論鼓勵" />
+  <!-- 客戶專用連結，不放進搜尋引擎 -->
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href="https://tools.salahome.tw/review" />
+  <!-- LINE／臉書分享預覽卡片 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:site_name" content="蔡莎拉｜永慶不動產" />
+  <meta property="og:title" content="蔡莎拉｜永慶不動產 服務回饋小助手" />
+  <meta property="og:description" content="感謝您給莎拉服務的機會！點一下勾選感受，10 秒輕鬆完成 Google 評論鼓勵" />
+  <meta property="og:url" content="https://tools.salahome.tw/review" />
+  <meta property="og:image" content="https://tools.salahome.tw/images/og/default.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --brand-yellow: #f5b800;
+      --brand-yellow-deep: #d99b00;
+      --brand-yellow-soft: #fff8de;
+      --ink-dark: #1f2937;
+      --ink-muted: #6b7280;
+      --bg-page: #fdfbf5;
+      --card-bg: #ffffff;
+      --border: #ebe5d5;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow: 0 8px 28px rgba(31, 41, 55, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px 14px 40px;
+      background: linear-gradient(180deg, #fff6d1 0%, var(--bg-page) 220px);
+      color: var(--ink-dark);
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* Header Card */
+    .hero {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--brand-yellow), var(--brand-yellow-deep));
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--brand-yellow-soft);
+      color: #8a5e00;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    /* Step Cards */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 18px 18px 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .step-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--brand-yellow);
+      color: var(--ink-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .step-hint {
+      font-size: 12px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    /* Store Selector */
+    .store-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .store-btn {
+      appearance: none;
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: var(--radius-md);
+      padding: 12px 10px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      font-family: inherit;
+    }
+
+    .store-btn .store-name {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      margin-bottom: 2px;
+    }
+
+    .store-btn .store-addr {
+      display: block;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .store-btn.active {
+      border-color: var(--brand-yellow-deep);
+      background: var(--brand-yellow-soft);
+      box-shadow: 0 0 0 2px rgba(245, 184, 0, 0.22);
+    }
+
+    /* Chips */
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      appearance: none;
+      border: 1.5px solid #e5e0d0;
+      background: #fff;
+      color: var(--ink-dark);
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .chip:active {
+      transform: scale(0.97);
+    }
+
+    .chip.active {
+      background: var(--ink-dark);
+      color: #fff;
+      border-color: var(--ink-dark);
+      font-weight: 700;
+    }
+
+    .chip.tag-chip.active {
+      background: var(--brand-yellow);
+      color: var(--ink-dark);
+      border-color: var(--brand-yellow-deep);
+    }
+
+    /* Draft Box */
+    .shuffle-btn {
+      appearance: none;
+      border: 1px solid #e5d8b0;
+      background: var(--brand-yellow-soft);
+      color: #7c5400;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .shuffle-btn:active {
+      transform: scale(0.96);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 112px;
+      border: 1.5px solid #ded7c5;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 15px;
+      line-height: 1.65;
+      font-family: inherit;
+      color: var(--ink-dark);
+      background: #fffdf9;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    textarea:focus {
+      border-color: var(--brand-yellow-deep);
+      background: #fff;
+    }
+
+    .edit-note {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Main CTA */
+    .cta-wrap {
+      margin-top: 6px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      appearance: none;
+      border: none;
+      border-radius: 14px;
+      padding: 16px 18px;
+      background: linear-gradient(135deg, var(--brand-yellow) 0%, #f0a500 100%);
+      color: var(--ink-dark);
+      font-size: 17px;
+      font-weight: 900;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(240, 165, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+      box-shadow: 0 3px 10px rgba(240, 165, 0, 0.25);
+    }
+
+    .secondary-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .btn-secondary {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--ink-dark);
+      border-radius: 12px;
+      padding: 11px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .btn-secondary:active {
+      background: #f9f6ee;
+    }
+
+    /* Step Guide */
+    .mini-guide {
+      background: #fff;
+      border: 1px dashed #e2d8bd;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-top: 14px;
+      font-size: 13px;
+      color: #4b5563;
+    }
+
+    .mini-guide strong {
+      color: var(--ink-dark);
+    }
+
+    .mini-guide ol {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    .mini-guide li {
+      margin-bottom: 3px;
+    }
+
+    /* Toast Modal */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(120px);
+      background: #111827;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 100;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Redirect Overlay */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.62);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .overlay.show {
+      display: flex;
+    }
+
+    .overlay-box {
+      background: #fff;
+      border-radius: 20px;
+      padding: 24px 22px;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .check-circle {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--success-bg);
+      color: var(--success);
+      font-size: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .overlay-box h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .overlay-box p {
+      margin: 0 0 16px;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .overlay-box .btn-go {
+      display: block;
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      background: var(--brand-yellow);
+      color: var(--ink-dark);
+      font-weight: 900;
+      font-size: 15px;
+      text-decoration: none;
+      margin-bottom: 10px;
+    }
+
+    .overlay-box .btn-close {
+      background: none;
+      border: none;
+      color: var(--ink-muted);
+      font-size: 13px;
+      cursor: pointer;
+      padding: 6px 12px;
+      font-family: inherit;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 12px;
+      color: #9ca3af;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="badge">🏠 永慶不動產｜蔡莎拉（莎拉）</div>
+      <h1>感謝您給莎拉服務的機會！</h1>
+      <p>勾選符合您真實感受的項目，10 秒即可完成 Google 評論鼓勵 💛</p>
+    </header>
+
+    <!-- Step 1: Store -->
+    <section class="card" id="storeCard">
+      <div class="step-header">
+        <h2 class="step-title"><span class="step-num">1</span>選擇門市</h2>
+        <span class="step-hint" id="storeHint">請點選服務門市</span>
+      </div>
+      <div class="store-grid">
+        <button type="button" class="store-btn active" data-store="jianguo">
+          <span class="store-name">鶯歌建國捷運店</span>
+          <span class="store-addr">鶯歌區建國路 211 號</span>
+        </button>
+        <button type="button" class="store-btn" data-store="fengming">
+          <span class="store-name">鶯歌鳳鳴站前店</span>
+          <span class="store-addr">鶯歌區龍七路 247 號 1 樓</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Step 2: Service Type -->
+    <section class="card">
+      <div class="step-header">
+        <h2 class="step-title"><span class="step-num">2</span>今天的服務項目</h2>
+        <span class="step-hint">單選</span>
+      </div>
+      <div class="chip-group" id="serviceGroup">
+        <button type="button" class="chip active" data-service="viewing">🏠 帶看買房</button>
+        <button type="button" class="chip" data-service="valuation">💰 賣屋／估價</button>
+        <button type="button" class="chip" data-service="rent">🔑 租屋服務</button>
+        <button type="button" class="chip" data-service="consult">💬 行情／貸款諮詢</button>
+        <button type="button" class="chip" data-service="deal">🤝 成交／回訪</button>
+      </div>
+    </section>
+
+    <!-- Step 3: Highlights -->
+    <section class="card">
+      <div class="step-header">
+        <h2 class="step-title"><span class="step-num">3</span>最讓您有感的地方</h2>
+        <span class="step-hint">可複選 1～3 項</span>
+      </div>
+      <div class="chip-group" id="tagGroup">
+        <button type="button" class="chip tag-chip active" data-tag="noPressure">😌 看屋溝通無壓力</button>
+        <button type="button" class="chip tag-chip active" data-tag="local">📍 熟悉鶯歌鳳鳴行情</button>
+        <button type="button" class="chip tag-chip" data-tag="detail">🔍 屋況細節解說清楚</button>
+        <button type="button" class="chip tag-chip" data-tag="fast">⚡ 回覆快速積極</button>
+        <button type="button" class="chip tag-chip" data-tag="kind">❤️ 親切有耐心</button>
+        <button type="button" class="chip tag-chip" data-tag="honest">💡 客觀分析不強迫</button>
+      </div>
+    </section>
+
+    <!-- Step 4: Draft + CTA -->
+    <section class="card">
+      <div class="step-header">
+        <h2 class="step-title"><span class="step-num">4</span>您的評論心得（可自由修改）</h2>
+        <button type="button" class="shuffle-btn" id="shuffleBtn">🎲 換個說法</button>
+      </div>
+
+      <textarea id="reviewText" aria-label="評論內容"></textarea>
+
+      <div class="edit-note">
+        <span>💡 歡迎依真實感受自由增減字句</span>
+        <span id="charCount">0 字</span>
+      </div>
+
+      <div class="cta-wrap">
+        <button type="button" class="btn-primary" id="copyAndGoBtn">
+          <span>📋 複製心得 並前往 Google 評論</span>
+        </button>
+
+        <div class="secondary-actions">
+          <button type="button" class="btn-secondary" id="copyOnlyBtn">只複製文字</button>
+          <a class="btn-secondary" id="directLinkBtn" href="#" target="_blank" rel="noopener">直接開 Google 頁面</a>
+        </div>
+      </div>
+
+      <div class="mini-guide">
+        <strong>只需 3 步驟即可送出：</strong>
+        <ol>
+          <li>點上方黃色按鈕，系統會自動複製文字並開啟 Google 評論視窗。</li>
+          <li>依您的真實感受<strong>點選星等</strong>，並在空白欄<strong>長按「貼上」</strong>。</li>
+          <li>按下「發佈」就完成囉！（也歡迎順手附上莎拉名片照 ✨）</li>
+        </ol>
+      </div>
+    </section>
+
+    <footer class="footer">
+      本頁僅協助快速整理心得文字，星等與內容皆由客戶自由決定與送出。
+    </footer>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">已複製心得！</div>
+
+  <!-- Redirect Confirmation Overlay -->
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true">
+    <div class="overlay-box">
+      <div class="check-circle">✓</div>
+      <h2>已複製您的評論心得！</h2>
+      <p id="overlayDesc">正在前往 Google 評論視窗…<br />進去後請<strong>點選星等</strong>並<strong>長按「貼上」</strong>即可送出！</p>
+      <a class="btn-go" id="overlayGoBtn" href="#">立刻前往 Google 評論頁</a>
+      <button type="button" class="btn-close" id="overlayCloseBtn">留在這一頁修改</button>
+    </div>
+  </div>
+
+  <script>
+    const STORES = {
+      jianguo: {
+        name: "永慶不動產 鶯歌建國捷運加盟店",
+        short: "鶯歌建國捷運店",
+        area: "鶯歌",
+        url: "https://search.google.com/local/writereview?placeid=ChIJowd8qPEfaDQRdlBBgtG5Qtw"
+      },
+      fengming: {
+        name: "永慶不動產 鶯歌鳳鳴站前加盟店",
+        short: "鶯歌鳳鳴站前店",
+        area: "鶯歌鳳鳴",
+        url: "https://search.google.com/local/writereview?placeid=ChIJzeFWY28faDQRBvA6FIbdWxY"
+      }
+    };
+
+    const SERVICES = {
+      viewing: {
+        openings: [
+          (area) => `最近在${area}看房遇到永慶的蔡莎拉，`,
+          (area) => `這次請蔡莎拉協助在${area}帶看找房，`,
+          (area) => `找房過程中接觸到業務蔡莎拉，`
+        ],
+        closings: [
+          "很推薦給正在找房的朋友！",
+          "有看房需求找莎拉真的很安心👍",
+          "大推莎拉的貼心服務！"
+        ]
+      },
+      valuation: {
+        openings: [
+          (area) => `這次向蔡莎拉諮詢${area}賣屋與房價評估，`,
+          (area) => `請永慶的蔡莎拉幫忙評估${area}的房屋行情，`,
+          (area) => `近期找業務蔡莎拉聊聊賣房規劃與估價，`
+        ],
+        closings: [
+          "買賣房子很推薦先找莎拉聊聊！",
+          "讓人很放心把房子交給她評估👍",
+          "非常推薦蔡莎拉的專業建議！"
+        ]
+      },
+      rent: {
+        openings: [
+          (area) => `這次在${area}找租屋遇到蔡莎拉，`,
+          (area) => `透過永慶的蔡莎拉協助租屋，`,
+          (area) => `在${area}處理租房事宜找到業務蔡莎拉，`
+        ],
+        closings: [
+          "省下很多自己找房的時間，非常推薦！",
+          "租屋找莎拉真的很有效率👍",
+          "整體體驗非常棒，大推蔡莎拉！"
+        ]
+      },
+      consult: {
+        openings: [
+          (area) => `最近向蔡莎拉請教${area}房市行情與貸款問題，`,
+          (area) => `對買賣流程不太熟悉，特別找永慶的蔡莎拉諮詢，`,
+          (area) => `這次先找蔡莎拉了解${area}周邊市場與購屋細節，`
+        ],
+        closings: [
+          "解開我很多疑問，非常推薦找她諮詢！",
+          "之後有買賣計畫一定會再找莎拉👍",
+          "很感謝莎拉的熱心協助！"
+        ]
+      },
+      deal: {
+        openings: [
+          (area) => `非常感謝永慶的蔡莎拉協助完成這次在${area}的買賣，`,
+          (area) => `從看房到交屋一路都有蔡莎拉細心陪伴，`,
+          (area) => `這次在${area}能順利完成房屋交易，真的很謝謝莎拉，`
+        ],
+        closings: [
+          "很開心能遇到這麼棒的房仲，真心推薦👍",
+          "後續關心也很周到，大推蔡莎拉！",
+          "未來親友有買賣需求一定優先推薦她！"
+        ]
+      }
+    };
+
+    const TAG_PHRASES = {
+      noPressure: [
+        "整個溝通和看屋過程完全沒有壓力",
+        "相處起來很輕鬆自在、不會有被強迫的感覺",
+        "互動起來非常舒服完全沒壓力"
+      ],
+      local: [
+        "對鶯歌和鳳鳴周邊的社區與行情都非常熟悉",
+        "在地行情掌握得很清楚，問什麼都能馬上回答",
+        "對周邊環境和實價資訊都整理得很完整"
+      ],
+      detail: [
+        "屋況優缺點和流程細節都解說得很清楚",
+        "帶看時介紹很仔細，連我們沒注意到的細節都會提醒",
+        "每個環節都說明得很透明細心"
+      ],
+      fast: [
+        "訊息回覆非常快、約看配合度也很高",
+        "有問題都能即時回應，做事很積極有效率",
+        "聯繫速度很快，追蹤事項也都很有條理"
+      ],
+      kind: [
+        "人非常親切又有耐心",
+        "服務態度真誠溫暖、很有耐心傾聽需求",
+        "親切好溝通，完全不厭其煩回答問題"
+      ],
+      honest: [
+        "會站在客戶的角度給客觀實在的建議",
+        "分析市場很中肯實在，不會亂畫大餅",
+        "給的建議都很務實中肯，讓人覺得很值得信任"
+      ]
+    };
+
+    // State
+    let selectedStore = "jianguo";
+    let selectedService = "viewing";
+    let selectedTags = ["noPressure", "local"];
+    let variantIndex = 0;
+
+    // DOM Elements
+    const storeBtns = document.querySelectorAll(".store-btn");
+    const serviceBtns = document.querySelectorAll("#serviceGroup .chip");
+    const tagBtns = document.querySelectorAll("#tagGroup .chip");
+    const reviewTextarea = document.getElementById("reviewText");
+    const charCount = document.getElementById("charCount");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    const copyAndGoBtn = document.getElementById("copyAndGoBtn");
+    const copyOnlyBtn = document.getElementById("copyOnlyBtn");
+    const directLinkBtn = document.getElementById("directLinkBtn");
+    const toast = document.getElementById("toast");
+    const overlay = document.getElementById("overlay");
+    const overlayGoBtn = document.getElementById("overlayGoBtn");
+    const overlayCloseBtn = document.getElementById("overlayCloseBtn");
+    const storeHint = document.getElementById("storeHint");
+
+    function initFromURL() {
+      const params = new URLSearchParams(window.location.search);
+      const storeParam = (params.get("store") || "").toLowerCase();
+      if (storeParam === "fengming" || storeParam === "fm") {
+        selectedStore = "fengming";
+        storeHint.textContent = "已為您預設鳳鳴站前店";
+      } else if (storeParam === "jianguo" || storeParam === "jg") {
+        selectedStore = "jianguo";
+        storeHint.textContent = "已為您預設建國捷運店";
+      }
+      updateStoreUI();
+    }
+
+    function updateStoreUI() {
+      storeBtns.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.store === selectedStore);
+      });
+      const url = STORES[selectedStore].url;
+      directLinkBtn.href = url;
+      overlayGoBtn.href = url;
+    }
+
+    function generateDraft() {
+      const store = STORES[selectedStore];
+      const service = SERVICES[selectedService];
+      const opening = service.openings[variantIndex % service.openings.length](store.area);
+      const closing = service.closings[(variantIndex + 1) % service.closings.length];
+
+      const activeTags = selectedTags.length > 0 ? selectedTags : ["kind"];
+      const bodyParts = activeTags.map((tagKey, idx) => {
+        const list = TAG_PHRASES[tagKey];
+        return list[(variantIndex + idx) % list.length];
+      });
+
+      const body = bodyParts.join("，") + "，";
+      const fullText = `${opening}${body}${closing}`;
+      reviewTextarea.value = fullText;
+      updateCharCount();
+    }
+
+    function updateCharCount() {
+      charCount.textContent = `${reviewTextarea.value.trim().length} 字`;
+    }
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2400);
+    }
+
+    async function copyText(text) {
+      if (!text) return false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (e) {}
+
+      // Reliable fallback for LINE in-app browser & older iOS/Android
+      try {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.setAttribute("readonly", "");
+        temp.style.position = "fixed";
+        temp.style.top = "-9999px";
+        document.body.appendChild(temp);
+        temp.focus();
+        temp.select();
+        temp.setSelectionRange(0, temp.value.length);
+        const ok = document.execCommand("copy");
+        document.body.removeChild(temp);
+        return ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    // Event Listeners
+    storeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedStore = btn.dataset.store;
+        updateStoreUI();
+        generateDraft();
+      });
+    });
+
+    serviceBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedService = btn.dataset.service;
+        serviceBtns.forEach((b) => b.classList.toggle("active", b === btn));
+        generateDraft();
+      });
+    });
+
+    tagBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tag = btn.dataset.tag;
+        if (selectedTags.includes(tag)) {
+          if (selectedTags.length === 1) {
+            showToast("至少保留 1 項感受喔！");
+            return;
+          }
+          selectedTags = selectedTags.filter((t) => t !== tag);
+          btn.classList.remove("active");
+        } else {
+          if (selectedTags.length >= 3) {
+            showToast("建議最多選 3 項，句子最自然！");
+            return;
+          }
+          selectedTags.push(tag);
+          btn.classList.add("active");
+        }
+        generateDraft();
+      });
+    });
+
+    shuffleBtn.addEventListener("click", () => {
+      variantIndex += 1;
+      generateDraft();
+      showToast("已為您換一種自然說法 ✨");
+    });
+
+    reviewTextarea.addEventListener("input", updateCharCount);
+
+    copyOnlyBtn.addEventListener("click", async () => {
+      const ok = await copyText(reviewTextarea.value.trim());
+      showToast(ok ? "✅ 已複製心得文字！" : "請長按上方文字框手動複製");
+    });
+
+    copyAndGoBtn.addEventListener("click", async () => {
+      const text = reviewTextarea.value.trim();
+      const targetUrl = STORES[selectedStore].url;
+      await copyText(text);
+
+      overlay.classList.add("show");
+      // Short delay so client clearly sees "Copied!" then jumps straight to Google review
+      clearTimeout(copyAndGoBtn._timer);
+      copyAndGoBtn._timer = setTimeout(() => {
+        window.location.href = targetUrl;
+      }, 900);
+    });
+
+    overlayCloseBtn.addEventListener("click", () => {
+      clearTimeout(copyAndGoBtn._timer);
+      overlay.classList.remove("show");
+    });
+
+    // Init
+    initFromURL();
+    generateDraft();
+  </script>
+</body>
+</html>
