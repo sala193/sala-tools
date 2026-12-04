@@ -486,6 +486,8 @@
     }
 
     textarea::placeholder { color: #a8a29e; }
+
+    #charCount { white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -538,17 +540,19 @@
     <section class="card cust-part" id="tagCard">
       <div class="step-header">
         <h2 class="step-title"><span class="step-num">1</span>最讓您有感的地方</h2>
-        <span class="step-hint">可複選 1～4 項</span>
+        <span class="step-hint">可複選 1～5 項</span>
       </div>
       <div class="chip-group" id="tagGroup">
-        <button type="button" class="chip tag-chip" data-tag="kind">😊 親切</button>
-        <button type="button" class="chip tag-chip" data-tag="caring">💛 貼心</button>
-        <button type="button" class="chip tag-chip" data-tag="pro">🎯 專業</button>
-        <button type="button" class="chip tag-chip" data-tag="comm">💬 好溝通</button>
-        <button type="button" class="chip tag-chip" data-tag="taigi">🗣️ 台語</button>
-        <button type="button" class="chip tag-chip" data-tag="mandarin">🗣️ 國語</button>
-        <button type="button" class="chip tag-chip" data-tag="market">📈 行情</button>
-        <button type="button" class="chip tag-chip" data-tag="here">📍 這裡</button>
+        <button type="button" class="chip tag-chip" data-tag="kind">親切</button>
+        <button type="button" class="chip tag-chip" data-tag="caring">貼心</button>
+        <button type="button" class="chip tag-chip" data-tag="pro">專業</button>
+        <button type="button" class="chip tag-chip" data-tag="comm">好溝通</button>
+        <button type="button" class="chip tag-chip" data-tag="fast">回覆快</button>
+        <button type="button" class="chip tag-chip" data-tag="clear">說明清楚</button>
+        <button type="button" class="chip tag-chip" data-tag="taigi">台語</button>
+        <button type="button" class="chip tag-chip" data-tag="mandarin">國語</button>
+        <button type="button" class="chip tag-chip" data-tag="market">行情</button>
+        <button type="button" class="chip tag-chip" data-tag="here">這裡</button>
       </div>
     </section>
 
@@ -558,10 +562,10 @@
         <button type="button" class="shuffle-btn" id="shuffleBtn">🎲 換個說法</button>
       </div>
 
-      <textarea id="reviewText" aria-label="評論內容" placeholder="請先在上面點選 1～4 項最有感的地方，這裡會自動整理成一小段話。"></textarea>
+      <textarea id="reviewText" aria-label="評論內容" placeholder="請先在上面點選 1～5 項最有感的地方，這裡會自動整理成一小段話。"></textarea>
 
       <div class="edit-note">
-        <span>💡 歡迎依真實感受自由增減字句</span>
+        <span>💡 建議再加一句您自己的經驗（例如看了幾間、哪件事印象最深）</span>
         <span id="charCount">0 字</span>
       </div>
 
@@ -646,12 +650,14 @@
     };
 
     // 客戶點選的感受 → 一小段話（沒選到的不會出現；多個說法輪流換）
-    const TAG_ORDER = ["kind", "caring", "pro", "comm", "language", "market", "here"];
+    const TAG_ORDER = ["kind", "caring", "pro", "comm", "fast", "clear", "language", "market", "here"];
     const TAG_PHRASES = {
       kind: ["人很親切", "待人親切", "態度親切"],
       caring: ["服務貼心", "做事貼心", "處處貼心"],
       pro: ["很專業", "專業度夠", "做事專業"],
       comm: ["很好溝通", "溝通很順暢", "溝通起來很輕鬆"],
+      fast: ["回覆很快", "訊息回得很即時", "聯絡都很快回覆"],
+      clear: ["說明很清楚", "解說得很仔細", "流程講得很清楚"],
       here: (area) => [`對${area}這一帶很熟`, `很了解${area}在地`, `熟悉${area}這一帶`],
       market: ["對行情很熟", "行情掌握得很清楚", "行情很清楚"],
       taigi: ["台語溝通很自然", "台語也能順暢溝通", "講台語也能溝通無礙"],
@@ -664,7 +670,7 @@
     let selectedService = null;
     let selectedTags = [];
     let variantIndex = 0;
-    const MAX_TAGS = 4;
+    const MAX_TAGS = 5;
 
     // DOM Elements
     const $ = (id) => document.getElementById(id);
@@ -833,7 +839,7 @@
           btn.classList.remove("active");
         } else {
           if (selectedTags.length >= MAX_TAGS) {
-            showToast("最多選 4 項，句子最自然！");
+            showToast("最多選 5 項，句子最自然！");
             return;
           }
           selectedTags.push(tag);
