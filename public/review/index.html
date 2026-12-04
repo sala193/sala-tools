@@ -466,25 +466,45 @@
       font-size: 12px;
       color: #9ca3af;
     }
-  </style>
+  
+    /* 業務先設定／客戶操作區切換 */
+    .hidden { display: none !important; }
+
+    .step-set {
+      background: #e5e7eb;
+      color: var(--ink-muted);
+      font-size: 11px;
+    }
+
+    #handoffWrap { margin-bottom: 14px; }
+
+    .setup-note {
+      margin: 8px 4px 0;
+      font-size: 12px;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    textarea::placeholder { color: #a8a29e; }
+</style>
 </head>
 <body>
   <div class="container">
-    <!-- Hero -->
-    <header class="hero">
+    <!-- Hero（客戶看到的開頭；業務設定階段先藏起來） -->
+    <header class="hero cust-part" id="hero">
       <div class="badge">🏠 永慶不動產｜蔡莎拉（莎拉）</div>
       <h1>感謝您給莎拉服務的機會！</h1>
-      <p>勾選符合您真實感受的項目，10 秒即可完成 Google 評論鼓勵 💛</p>
+      <p>點選最有感的地方，10 秒即可完成 Google 評論鼓勵 💛</p>
     </header>
 
-    <!-- Step 1: Store -->
-    <section class="card" id="storeCard">
+    <!-- 業務先設定（網址有帶 store、service 就會自動略過） -->
+    <section class="card setup-part" id="storeCard">
       <div class="step-header">
-        <h2 class="step-title"><span class="step-num">1</span>選擇門市</h2>
-        <span class="step-hint" id="storeHint">請點選服務門市</span>
+        <h2 class="step-title"><span class="step-num step-set">設</span>選擇門市</h2>
+        <span class="step-hint">業務先設定</span>
       </div>
       <div class="store-grid">
-        <button type="button" class="store-btn active" data-store="jianguo">
+        <button type="button" class="store-btn" data-store="jianguo">
           <span class="store-name">鶯歌建國捷運店</span>
           <span class="store-addr">鶯歌區建國路 211 號</span>
         </button>
@@ -495,14 +515,13 @@
       </div>
     </section>
 
-    <!-- Step 2: Service Type -->
-    <section class="card">
+    <section class="card setup-part" id="serviceCard">
       <div class="step-header">
-        <h2 class="step-title"><span class="step-num">2</span>今天的服務項目</h2>
-        <span class="step-hint">單選</span>
+        <h2 class="step-title"><span class="step-num step-set">設</span>今天的服務項目</h2>
+        <span class="step-hint">業務先設定・單選</span>
       </div>
       <div class="chip-group" id="serviceGroup">
-        <button type="button" class="chip active" data-service="viewing">🏠 帶看買房</button>
+        <button type="button" class="chip" data-service="viewing">🏠 帶看買房</button>
         <button type="button" class="chip" data-service="valuation">💰 賣屋／估價</button>
         <button type="button" class="chip" data-service="rent">🔑 租屋服務</button>
         <button type="button" class="chip" data-service="consult">💬 行情／貸款諮詢</button>
@@ -510,30 +529,36 @@
       </div>
     </section>
 
-    <!-- Step 3: Highlights -->
-    <section class="card">
+    <div class="setup-part" id="handoffWrap">
+      <button type="button" class="btn-primary" id="handoffBtn">設定好了，交給客戶 ▶</button>
+      <p class="setup-note">按下後，上面的設定就會收起來，客戶只要點選最有感的地方。</p>
+    </div>
+
+    <!-- 客戶操作區 -->
+    <section class="card cust-part" id="tagCard">
       <div class="step-header">
-        <h2 class="step-title"><span class="step-num">3</span>最讓您有感的地方</h2>
-        <span class="step-hint">可複選 1～3 項</span>
+        <h2 class="step-title"><span class="step-num">1</span>最讓您有感的地方</h2>
+        <span class="step-hint">可複選 1～4 項</span>
       </div>
       <div class="chip-group" id="tagGroup">
-        <button type="button" class="chip tag-chip active" data-tag="noPressure">😌 看屋溝通無壓力</button>
-        <button type="button" class="chip tag-chip active" data-tag="local">📍 熟悉鶯歌鳳鳴行情</button>
-        <button type="button" class="chip tag-chip" data-tag="detail">🔍 屋況細節解說清楚</button>
-        <button type="button" class="chip tag-chip" data-tag="fast">⚡ 回覆快速積極</button>
-        <button type="button" class="chip tag-chip" data-tag="kind">❤️ 親切有耐心</button>
-        <button type="button" class="chip tag-chip" data-tag="honest">💡 客觀分析不強迫</button>
+        <button type="button" class="chip tag-chip" data-tag="kind">😊 親切</button>
+        <button type="button" class="chip tag-chip" data-tag="caring">💛 貼心</button>
+        <button type="button" class="chip tag-chip" data-tag="pro">🎯 專業</button>
+        <button type="button" class="chip tag-chip" data-tag="comm">💬 好溝通</button>
+        <button type="button" class="chip tag-chip" data-tag="taigi">🗣️ 台語</button>
+        <button type="button" class="chip tag-chip" data-tag="mandarin">🗣️ 國語</button>
+        <button type="button" class="chip tag-chip" data-tag="market">📈 行情</button>
+        <button type="button" class="chip tag-chip" data-tag="here">📍 這裡</button>
       </div>
     </section>
 
-    <!-- Step 4: Draft + CTA -->
-    <section class="card">
+    <section class="card cust-part" id="draftCard">
       <div class="step-header">
-        <h2 class="step-title"><span class="step-num">4</span>您的評論心得（可自由修改）</h2>
+        <h2 class="step-title"><span class="step-num">2</span>您的評論心得（可自由修改）</h2>
         <button type="button" class="shuffle-btn" id="shuffleBtn">🎲 換個說法</button>
       </div>
 
-      <textarea id="reviewText" aria-label="評論內容"></textarea>
+      <textarea id="reviewText" aria-label="評論內容" placeholder="請先在上面點選 1～4 項最有感的地方，這裡會自動整理成一小段話。"></textarea>
 
       <div class="edit-note">
         <span>💡 歡迎依真實感受自由增減字句</span>
@@ -561,7 +586,7 @@
       </div>
     </section>
 
-    <footer class="footer">
+    <footer class="footer cust-part">
       本頁僅協助快速整理心得文字，星等與內容皆由客戶自由決定與送出。
     </footer>
   </div>
@@ -596,161 +621,140 @@
       }
     };
 
+    // 開頭與結尾（服務項目由業務先選好）：句子都很短，再和客戶點選的感受組合
     const SERVICES = {
       viewing: {
-        openings: [
-          (area) => `最近在${area}看房遇到永慶的蔡莎拉，`,
-          (area) => `這次請蔡莎拉協助在${area}帶看找房，`,
-          (area) => `找房過程中接觸到業務蔡莎拉，`
-        ],
-        closings: [
-          "很推薦給正在找房的朋友！",
-          "有看房需求找莎拉真的很安心👍",
-          "大推莎拉的貼心服務！"
-        ]
+        openings: ["找蔡莎拉帶看買房，", "請蔡莎拉帶看房子，", "這次看房遇到蔡莎拉，"],
+        closings: ["推薦給正在找房的朋友。", "找房推薦找莎拉。", "值得推薦。"]
       },
       valuation: {
-        openings: [
-          (area) => `這次向蔡莎拉諮詢${area}賣屋與房價評估，`,
-          (area) => `請永慶的蔡莎拉幫忙評估${area}的房屋行情，`,
-          (area) => `近期找業務蔡莎拉聊聊賣房規劃與估價，`
-        ],
-        closings: [
-          "買賣房子很推薦先找莎拉聊聊！",
-          "讓人很放心把房子交給她評估👍",
-          "非常推薦蔡莎拉的專業建議！"
-        ]
+        openings: ["請蔡莎拉評估賣屋行情，", "找蔡莎拉聊賣屋與估價，", "賣屋找蔡莎拉評估，"],
+        closings: ["賣屋推薦先找莎拉聊聊。", "值得推薦。", "推薦給有賣屋計畫的朋友。"]
       },
       rent: {
-        openings: [
-          (area) => `這次在${area}找租屋遇到蔡莎拉，`,
-          (area) => `透過永慶的蔡莎拉協助租屋，`,
-          (area) => `在${area}處理租房事宜找到業務蔡莎拉，`
-        ],
-        closings: [
-          "省下很多自己找房的時間，非常推薦！",
-          "租屋找莎拉真的很有效率👍",
-          "整體體驗非常棒，大推蔡莎拉！"
-        ]
+        openings: ["找蔡莎拉處理租屋，", "租屋請蔡莎拉協助，", "租屋遇到蔡莎拉，"],
+        closings: ["租屋推薦找莎拉。", "值得推薦。", "推薦給正在找租屋的朋友。"]
       },
       consult: {
-        openings: [
-          (area) => `最近向蔡莎拉請教${area}房市行情與貸款問題，`,
-          (area) => `對買賣流程不太熟悉，特別找永慶的蔡莎拉諮詢，`,
-          (area) => `這次先找蔡莎拉了解${area}周邊市場與購屋細節，`
-        ],
-        closings: [
-          "解開我很多疑問，非常推薦找她諮詢！",
-          "之後有買賣計畫一定會再找莎拉👍",
-          "很感謝莎拉的熱心協助！"
-        ]
+        openings: ["找蔡莎拉請教行情與貸款，", "向蔡莎拉諮詢買賣問題，", "請蔡莎拉解答房市疑問，"],
+        closings: ["有疑問找莎拉聊聊很有幫助。", "值得推薦。", "推薦給想了解房市的朋友。"]
       },
       deal: {
-        openings: [
-          (area) => `非常感謝永慶的蔡莎拉協助完成這次在${area}的買賣，`,
-          (area) => `從看房到交屋一路都有蔡莎拉細心陪伴，`,
-          (area) => `這次在${area}能順利完成房屋交易，真的很謝謝莎拉，`
-        ],
-        closings: [
-          "很開心能遇到這麼棒的房仲，真心推薦👍",
-          "後續關心也很周到，大推蔡莎拉！",
-          "未來親友有買賣需求一定優先推薦她！"
-        ]
+        openings: ["感謝蔡莎拉協助完成買賣，", "從看房到交屋有蔡莎拉陪伴，", "這次買賣有蔡莎拉協助，"],
+        closings: ["值得推薦。", "未來有需求還會找莎拉。", "推薦給親友。"]
       }
     };
 
+    // 客戶點選的感受 → 一小段話（沒選到的不會出現；多個說法輪流換）
+    const TAG_ORDER = ["kind", "caring", "pro", "comm", "language", "market", "here"];
     const TAG_PHRASES = {
-      noPressure: [
-        "整個溝通和看屋過程完全沒有壓力",
-        "相處起來很輕鬆自在、不會有被強迫的感覺",
-        "互動起來非常舒服完全沒壓力"
-      ],
-      local: [
-        "對鶯歌和鳳鳴周邊的社區與行情都非常熟悉",
-        "在地行情掌握得很清楚，問什麼都能馬上回答",
-        "對周邊環境和實價資訊都整理得很完整"
-      ],
-      detail: [
-        "屋況優缺點和流程細節都解說得很清楚",
-        "帶看時介紹很仔細，連我們沒注意到的細節都會提醒",
-        "每個環節都說明得很透明細心"
-      ],
-      fast: [
-        "訊息回覆非常快、約看配合度也很高",
-        "有問題都能即時回應，做事很積極有效率",
-        "聯繫速度很快，追蹤事項也都很有條理"
-      ],
-      kind: [
-        "人非常親切又有耐心",
-        "服務態度真誠溫暖、很有耐心傾聽需求",
-        "親切好溝通，完全不厭其煩回答問題"
-      ],
-      honest: [
-        "會站在客戶的角度給客觀實在的建議",
-        "分析市場很中肯實在，不會亂畫大餅",
-        "給的建議都很務實中肯，讓人覺得很值得信任"
-      ]
+      kind: ["人很親切", "待人親切", "態度親切"],
+      caring: ["服務貼心", "做事貼心", "處處貼心"],
+      pro: ["很專業", "專業度夠", "做事專業"],
+      comm: ["很好溝通", "溝通很順暢", "溝通起來很輕鬆"],
+      here: (area) => [`對${area}這一帶很熟`, `很了解${area}在地`, `熟悉${area}這一帶`],
+      market: ["對行情很熟", "行情掌握得很清楚", "行情很清楚"],
+      taigi: ["台語溝通很自然", "台語也能順暢溝通", "講台語也能溝通無礙"],
+      mandarin: ["國語溝通很清楚", "國語溝通很順暢", "國語溝通沒問題"],
+      both: ["台語國語都能溝通", "台語、國語都能溝通", "台語國語溝通都沒問題"]
     };
 
     // State
-    let selectedStore = "jianguo";
-    let selectedService = "viewing";
-    let selectedTags = ["noPressure", "local"];
+    let selectedStore = null;
+    let selectedService = null;
+    let selectedTags = [];
     let variantIndex = 0;
+    const MAX_TAGS = 4;
 
     // DOM Elements
+    const $ = (id) => document.getElementById(id);
     const storeBtns = document.querySelectorAll(".store-btn");
     const serviceBtns = document.querySelectorAll("#serviceGroup .chip");
     const tagBtns = document.querySelectorAll("#tagGroup .chip");
-    const reviewTextarea = document.getElementById("reviewText");
-    const charCount = document.getElementById("charCount");
-    const shuffleBtn = document.getElementById("shuffleBtn");
-    const copyAndGoBtn = document.getElementById("copyAndGoBtn");
-    const copyOnlyBtn = document.getElementById("copyOnlyBtn");
-    const directLinkBtn = document.getElementById("directLinkBtn");
-    const toast = document.getElementById("toast");
-    const overlay = document.getElementById("overlay");
-    const overlayGoBtn = document.getElementById("overlayGoBtn");
-    const overlayCloseBtn = document.getElementById("overlayCloseBtn");
-    const storeHint = document.getElementById("storeHint");
+    const reviewTextarea = $("reviewText");
+    const charCount = $("charCount");
+    const shuffleBtn = $("shuffleBtn");
+    const copyAndGoBtn = $("copyAndGoBtn");
+    const copyOnlyBtn = $("copyOnlyBtn");
+    const directLinkBtn = $("directLinkBtn");
+    const toast = $("toast");
+    const overlay = $("overlay");
+    const overlayGoBtn = $("overlayGoBtn");
+    const overlayCloseBtn = $("overlayCloseBtn");
 
+    const show = (el, on) => el.classList.toggle("hidden", !on);
+    const setupEls = () => document.querySelectorAll(".setup-part");
+    const custEls = () => document.querySelectorAll(".cust-part");
+
+    // 網址參數：?store=jianguo|fengming（單店連結）、&service=viewing|valuation|rent|consult|deal（可省略）
     function initFromURL() {
       const params = new URLSearchParams(window.location.search);
-      const storeParam = (params.get("store") || "").toLowerCase();
-      if (storeParam === "fengming" || storeParam === "fm") {
-        selectedStore = "fengming";
-        storeHint.textContent = "已為您預設鳳鳴站前店";
-      } else if (storeParam === "jianguo" || storeParam === "jg") {
-        selectedStore = "jianguo";
-        storeHint.textContent = "已為您預設建國捷運店";
-      }
+      const s = (params.get("store") || "").toLowerCase();
+      if (s === "fengming" || s === "fm") selectedStore = "fengming";
+      else if (s === "jianguo" || s === "jg") selectedStore = "jianguo";
+
+      const v = (params.get("service") || "").toLowerCase();
+      const serviceAlias = { buy: "viewing", sell: "valuation" };
+      const sv = serviceAlias[v] || v;
+      if (SERVICES[sv]) selectedService = sv;
+
+      const storeFixed = !!selectedStore;
+      const serviceFixed = !!selectedService;
+      const needSetup = !storeFixed || !serviceFixed;
+
+      // 已經由網址決定的項目，不再讓客戶看到
+      show($("storeCard"), !storeFixed);
+      show($("serviceCard"), !serviceFixed);
+      show($("handoffWrap"), needSetup);
+      // 需要業務設定時，客戶操作區先藏起來
+      custEls().forEach((el) => show(el, !needSetup));
       updateStoreUI();
+      updateServiceUI();
     }
 
     function updateStoreUI() {
-      storeBtns.forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.store === selectedStore);
-      });
-      const url = STORES[selectedStore].url;
+      storeBtns.forEach((btn) => btn.classList.toggle("active", btn.dataset.store === selectedStore));
+      const url = selectedStore ? STORES[selectedStore].url : "#";
       directLinkBtn.href = url;
       overlayGoBtn.href = url;
     }
 
+    function updateServiceUI() {
+      serviceBtns.forEach((btn) => btn.classList.toggle("active", btn.dataset.service === selectedService));
+    }
+
+    function pick(list, i) {
+      return list[((i % list.length) + list.length) % list.length];
+    }
+
     function generateDraft() {
+      if (!selectedStore || !selectedService || selectedTags.length === 0) {
+        reviewTextarea.value = "";
+        updateCharCount();
+        return;
+      }
       const store = STORES[selectedStore];
       const service = SERVICES[selectedService];
-      const opening = service.openings[variantIndex % service.openings.length](store.area);
-      const closing = service.closings[(variantIndex + 1) % service.closings.length];
+      const chosen = new Set(selectedTags);
 
-      const activeTags = selectedTags.length > 0 ? selectedTags : ["kind"];
-      const bodyParts = activeTags.map((tagKey, idx) => {
-        const list = TAG_PHRASES[tagKey];
-        return list[(variantIndex + idx) % list.length];
+      // 台語、國語都選 → 合成一句
+      const keys = TAG_ORDER.filter((k) => k !== "language" ? chosen.has(k) : (chosen.has("taigi") || chosen.has("mandarin")));
+      const parts = keys.map((k, idx) => {
+        let list;
+        if (k === "language") {
+          list = chosen.has("taigi") && chosen.has("mandarin") ? TAG_PHRASES.both
+            : chosen.has("taigi") ? TAG_PHRASES.taigi : TAG_PHRASES.mandarin;
+        } else if (k === "here") {
+          list = TAG_PHRASES.here(store.area);
+        } else {
+          list = TAG_PHRASES[k];
+        }
+        return pick(list, variantIndex + idx);
       });
 
-      const body = bodyParts.join("，") + "，";
-      const fullText = `${opening}${body}${closing}`;
-      reviewTextarea.value = fullText;
+      const opening = pick(service.openings, variantIndex);
+      const closing = pick(service.closings, variantIndex + 1);
+      reviewTextarea.value = `${opening}${parts.join("，")}，${closing}`;
       updateCharCount();
     }
 
@@ -807,24 +811,29 @@
     serviceBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
         selectedService = btn.dataset.service;
-        serviceBtns.forEach((b) => b.classList.toggle("active", b === btn));
+        updateServiceUI();
         generateDraft();
       });
+    });
+
+    // 業務設定好 → 收起設定、交給客戶
+    $("handoffBtn").addEventListener("click", () => {
+      if (!selectedStore) { showToast("請先選門市"); return; }
+      if (!selectedService) { showToast("請先選服務項目"); return; }
+      setupEls().forEach((el) => show(el, false));
+      custEls().forEach((el) => show(el, true));
+      window.scrollTo({ top: 0 });
     });
 
     tagBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
         const tag = btn.dataset.tag;
         if (selectedTags.includes(tag)) {
-          if (selectedTags.length === 1) {
-            showToast("至少保留 1 項感受喔！");
-            return;
-          }
           selectedTags = selectedTags.filter((t) => t !== tag);
           btn.classList.remove("active");
         } else {
-          if (selectedTags.length >= 3) {
-            showToast("建議最多選 3 項，句子最自然！");
+          if (selectedTags.length >= MAX_TAGS) {
+            showToast("最多選 4 項，句子最自然！");
             return;
           }
           selectedTags.push(tag);
@@ -835,25 +844,29 @@
     });
 
     shuffleBtn.addEventListener("click", () => {
+      if (selectedTags.length === 0) { showToast("請先點選最有感的地方"); return; }
       variantIndex += 1;
       generateDraft();
-      showToast("已為您換一種自然說法 ✨");
+      showToast("已為您換一種說法 ✨");
     });
 
     reviewTextarea.addEventListener("input", updateCharCount);
 
     copyOnlyBtn.addEventListener("click", async () => {
-      const ok = await copyText(reviewTextarea.value.trim());
+      const text = reviewTextarea.value.trim();
+      if (!text) { showToast("請先點選最有感的地方"); return; }
+      const ok = await copyText(text);
       showToast(ok ? "✅ 已複製心得文字！" : "請長按上方文字框手動複製");
     });
 
     copyAndGoBtn.addEventListener("click", async () => {
       const text = reviewTextarea.value.trim();
+      if (!text) { showToast("請先點選最有感的地方"); return; }
       const targetUrl = STORES[selectedStore].url;
       await copyText(text);
 
       overlay.classList.add("show");
-      // Short delay so client clearly sees "Copied!" then jumps straight to Google review
+      // 讓客戶看到「已複製」，再直接跳到 Google 評論
       clearTimeout(copyAndGoBtn._timer);
       copyAndGoBtn._timer = setTimeout(() => {
         window.location.href = targetUrl;
