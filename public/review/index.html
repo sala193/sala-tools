@@ -541,7 +541,11 @@
 
     <div class="setup-part" id="handoffWrap">
       <button type="button" class="btn-primary" id="handoffBtn">設定好了，交給客戶 ▶</button>
-      <p class="setup-note">按下後，上面的設定就會收起來，客戶只要點選最有感的地方。</p>
+      <div class="secondary-actions">
+        <button type="button" class="btn-secondary" id="copyLinkBtn">複製客戶連結</button>
+        <button type="button" class="btn-secondary" id="lineShareBtn">用 LINE 傳給客戶</button>
+      </div>
+      <p class="setup-note">選好門市和服務項目後：<br />在客戶面前操作，按「交給客戶」；要傳給客戶自己填，按下面兩顆。</p>
     </div>
 
     <!-- 客戶操作區 -->
@@ -872,10 +876,32 @@
       });
     });
 
+    // 給客戶的連結：已經把門市、服務項目帶進網址
+    function setupReady() {
+      if (!selectedStore) { showToast("請先選門市"); return false; }
+      if (!selectedService) { showToast("請先選服務項目"); return false; }
+      return true;
+    }
+    function customerLink() {
+      return `${location.origin}${location.pathname}?store=${selectedStore}&service=${selectedService}`;
+    }
+
+    $("copyLinkBtn").addEventListener("click", async () => {
+      if (!setupReady()) return;
+      const ok = await copyText(customerLink());
+      showToast(ok ? "✅ 已複製客戶連結，可貼到 LINE 傳給客戶" : "複製失敗，請改用「用 LINE 傳給客戶」");
+    });
+
+    $("lineShareBtn").addEventListener("click", () => {
+      if (!setupReady()) return;
+      const msg = `感謝您給莎拉服務的機會！點一下勾選感受，10 秒輕鬆完成 Google 評論鼓勵：
+${customerLink()}`;
+      window.open("https://line.me/R/msg/text/?" + encodeURIComponent(msg), "_blank");
+    });
+
     // 業務設定好 → 收起設定、交給客戶
     $("handoffBtn").addEventListener("click", () => {
-      if (!selectedStore) { showToast("請先選門市"); return; }
-      if (!selectedService) { showToast("請先選服務項目"); return; }
+      if (!setupReady()) return;
       setupEls().forEach((el) => show(el, false));
       custEls().forEach((el) => show(el, true));
       window.scrollTo({ top: 0 });
