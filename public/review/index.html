@@ -552,7 +552,7 @@
     <section class="card cust-part" id="tagCard">
       <div class="step-header">
         <h2 class="step-title"><span class="step-num">1</span>最讓您有感的地方</h2>
-        <span class="step-hint">可複選 1～10 項</span>
+        <span class="step-hint">請選 3～10 項</span>
       </div>
       <div id="tagGroup"></div>
     </section>
@@ -563,7 +563,7 @@
         <button type="button" class="shuffle-btn" id="shuffleBtn">🎲 換個說法</button>
       </div>
 
-      <textarea id="reviewText" aria-label="評論內容" placeholder="請先在上面點選 1～10 項最有感的地方，這裡會自動整理成一小段話。"></textarea>
+      <textarea id="reviewText" aria-label="評論內容" placeholder="請先在上面點選至少 3 項最有感的地方，這裡會自動整理成一小段話。"></textarea>
 
       <div class="edit-note">
         <span>💡 建議再加一句您自己的經驗（例如看了幾間、哪件事印象最深）</span>
@@ -629,24 +629,24 @@
     // 開頭與結尾（服務項目由業務先選好）：句子都很短，再和客戶點選的感受組合
     const SERVICES = {
       viewing: {
-        openings: ["找蔡莎拉帶看買房，", "請蔡莎拉帶看房子，", "這次看房遇到蔡莎拉，"],
-        closings: ["推薦給正在找房的朋友。", "找房推薦找莎拉。", "值得推薦。"]
+        openings: ["找蔡莎拉帶看買房，", "請蔡莎拉帶看房子，", "這次看房遇到蔡莎拉，", "看房過程由蔡莎拉陪同，", "買房找了蔡莎拉協助，", "這次是蔡莎拉帶我看房，"],
+        closings: ["推薦給正在找房的朋友。", "找房推薦找莎拉。", "值得推薦。", "有找房需求的朋友可以找她。", "推薦給想買房的人。", "看房有她陪同很安心。"]
       },
       valuation: {
-        openings: ["請蔡莎拉評估賣屋行情，", "找蔡莎拉聊賣屋與估價，", "賣屋找蔡莎拉評估，"],
-        closings: ["賣屋推薦先找莎拉聊聊。", "值得推薦。", "推薦給有賣屋計畫的朋友。"]
+        openings: ["請蔡莎拉評估賣屋行情，", "找蔡莎拉聊賣屋與估價，", "賣屋找蔡莎拉評估，", "房子委託蔡莎拉評估價格，", "賣房前請蔡莎拉幫忙評估，", "這次賣屋諮詢了蔡莎拉，"],
+        closings: ["賣屋推薦先找莎拉聊聊。", "值得推薦。", "推薦給有賣屋計畫的朋友。", "要賣房子可以先找她聊。", "推薦給想了解房價的人。", "有賣屋需求值得一談。"]
       },
       rent: {
-        openings: ["找蔡莎拉處理租屋，", "租屋請蔡莎拉協助，", "租屋遇到蔡莎拉，"],
-        closings: ["租屋推薦找莎拉。", "值得推薦。", "推薦給正在找租屋的朋友。"]
+        openings: ["找蔡莎拉處理租屋，", "租屋請蔡莎拉協助，", "租屋遇到蔡莎拉，", "這次租屋由蔡莎拉協助，", "找租屋時認識蔡莎拉，", "租屋的事請蔡莎拉幫忙，"],
+        closings: ["租屋推薦找莎拉。", "值得推薦。", "推薦給正在找租屋的朋友。", "有租屋需求的朋友可以找她。", "推薦給想找房子租的人。", "租屋有她協助很放心。"]
       },
       consult: {
-        openings: ["找蔡莎拉請教行情與貸款，", "向蔡莎拉諮詢買賣問題，", "請蔡莎拉解答房市疑問，"],
-        closings: ["有疑問找莎拉聊聊很有幫助。", "值得推薦。", "推薦給想了解房市的朋友。"]
+        openings: ["找蔡莎拉請教行情與貸款，", "向蔡莎拉諮詢買賣問題，", "請蔡莎拉解答房市疑問，", "向蔡莎拉詢問房市行情，", "有房產問題請教蔡莎拉，", "這次諮詢了蔡莎拉，"],
+        closings: ["有疑問找莎拉聊聊很有幫助。", "值得推薦。", "推薦給想了解房市的朋友。", "有房產疑問可以找她。", "推薦給想問清楚再決定的人。", "聊過之後比較有方向。"]
       },
       deal: {
-        openings: ["感謝蔡莎拉協助完成買賣，", "從看房到交屋有蔡莎拉陪伴，", "這次買賣有蔡莎拉協助，"],
-        closings: ["值得推薦。", "未來有需求還會找莎拉。", "推薦給親友。"]
+        openings: ["感謝蔡莎拉協助完成買賣，", "從看房到交屋有蔡莎拉陪伴，", "這次買賣有蔡莎拉協助，", "這次交易由蔡莎拉協助完成，", "買賣過程有蔡莎拉幫忙，", "謝謝蔡莎拉協助這次買賣，"],
+        closings: ["值得推薦。", "未來有需求還會找莎拉。", "推薦給親友。", "之後有需要還會再找她。", "會推薦給身邊的朋友。", "很開心有她協助。"]
       }
     };
 
@@ -660,38 +660,38 @@
       { key: "process", label: "服務過程" }
     ];
     const TAGS = [
-      { key: "kind", cat: "attitude", label: "親切", p: ["人很親切", "待人親切", "態度親切"] },
-      { key: "caring", cat: "attitude", label: "貼心", p: ["服務貼心", "做事貼心", "處處貼心"] },
-      { key: "patient", cat: "attitude", label: "有耐心", p: ["很有耐心", "耐心回答問題", "不厭其煩地解答"] },
-      { key: "sincere", cat: "attitude", label: "真誠", p: ["態度真誠", "待人真誠", "講話很誠懇"] },
-      { key: "nopressure", cat: "attitude", label: "沒壓力", p: ["看屋沒有壓力", "整個過程沒有壓力", "相處起來沒有壓力"] },
+      { key: "kind", cat: "attitude", label: "親切", p: ["人很親切", "待人親切", "態度親切", "相處起來很親切", "給人親切的感覺", "親切好相處"] },
+      { key: "caring", cat: "attitude", label: "貼心", p: ["服務貼心", "做事貼心", "處處貼心", "很多小地方都顧到", "貼心又周到", "設想得很周到"] },
+      { key: "patient", cat: "attitude", label: "有耐心", p: ["很有耐心", "耐心回答問題", "不厭其煩地解答", "問再多次都耐心回應", "願意慢慢講解", "沒有不耐煩"] },
+      { key: "sincere", cat: "attitude", label: "真誠", p: ["態度真誠", "待人真誠", "講話很誠懇", "感覺得到誠意", "真誠不敷衍", "說話很誠實"] },
+      { key: "nopressure", cat: "attitude", label: "沒壓力", p: ["看屋沒有壓力", "整個過程沒有壓力", "相處起來沒有壓力", "不會催促我們決定", "讓人可以放心慢慢看", "沒有被推銷的感覺"] },
 
-      { key: "pro", cat: "pro", label: "專業", p: ["很專業", "專業度夠", "做事專業"] },
-      { key: "clear", cat: "pro", label: "說明清楚", p: ["說明很清楚", "解說得很仔細", "流程講得很清楚"] },
-      { key: "house", cat: "pro", label: "屋況講仔細", p: ["屋況解說很仔細", "屋況細節都有提醒", "屋況優缺點講得很實在"] },
-      { key: "objective", cat: "pro", label: "建議客觀", p: ["建議客觀中肯", "給的建議很中肯", "分析客觀實在"] },
-      { key: "taxloan", cat: "pro", label: "稅務貸款懂", p: ["稅務貸款問題都能解答", "稅務貸款都有說明", "貸款與稅務問題都能回答"] },
-      { key: "title", cat: "pro", label: "產權交代清楚", p: ["產權資料交代得很清楚", "產權說明很仔細", "產權狀況講得很明白"] },
+      { key: "pro", cat: "pro", label: "專業", p: ["很專業", "專業度夠", "做事專業", "專業又可靠", "專業程度讓人放心", "問題都能專業回答"] },
+      { key: "clear", cat: "pro", label: "說明清楚", p: ["說明很清楚", "解說得很仔細", "流程講得很清楚", "講解淺顯易懂", "每個步驟都有說明", "重點交代得很清楚"] },
+      { key: "house", cat: "pro", label: "屋況講仔細", p: ["屋況解說很仔細", "屋況細節都有提醒", "屋況優缺點講得很實在", "屋況不隱瞞", "看屋時會提醒需要注意的地方", "屋況講得很透明"] },
+      { key: "objective", cat: "pro", label: "建議客觀", p: ["建議客觀中肯", "給的建議很中肯", "分析客觀實在", "站在客觀角度給意見", "建議很務實", "不會一味說好話"] },
+      { key: "taxloan", cat: "pro", label: "稅務貸款懂", p: ["稅務貸款問題都能解答", "稅務貸款都有說明", "貸款與稅務問題都能回答", "貸款稅務疑問都有解釋", "稅務和貸款都有幫忙釐清", "貸款稅務不懂的地方都有講解"] },
+      { key: "title", cat: "pro", label: "產權交代清楚", p: ["產權資料交代得很清楚", "產權說明很仔細", "產權狀況講得很明白", "產權問題有幫忙釐清", "產權細節都有說明", "產權資料整理得很清楚"] },
 
-      { key: "comm", cat: "comm", label: "好溝通", p: ["很好溝通", "溝通很順暢", "溝通起來很輕鬆"] },
-      { key: "fast", cat: "comm", label: "回覆快", p: ["回覆很快", "訊息回得很即時", "聯絡都很快回覆"] },
-      { key: "listen", cat: "comm", label: "會傾聽", p: ["願意傾聽需求", "會仔細聽我們的需求", "很認真聽需求"] },
-      { key: "taigi", cat: "comm", label: "台語", p: ["台語溝通很自然", "台語也能順暢溝通", "講台語也能溝通無礙"] },
-      { key: "mandarin", cat: "comm", label: "國語", p: ["國語溝通很清楚", "國語溝通很順暢", "國語溝通沒問題"] },
+      { key: "comm", cat: "comm", label: "好溝通", p: ["很好溝通", "溝通很順暢", "溝通起來很輕鬆", "有話都能直接說", "聊起來很自在", "意見都能好好溝通"] },
+      { key: "fast", cat: "comm", label: "回覆快", p: ["回覆很快", "訊息回得很即時", "聯絡都很快回覆", "詢問都很快有回應", "隨時聯絡得到", "回訊息很有效率"] },
+      { key: "listen", cat: "comm", label: "會傾聽", p: ["願意傾聽需求", "會仔細聽我們的需求", "很認真聽需求", "有把我們的想法聽進去", "會先了解需求再推薦", "很重視我們的需求"] },
+      { key: "taigi", cat: "comm", label: "台語", p: ["台語溝通很自然", "台語也能順暢溝通", "講台語也能溝通無礙", "用台語聊很自在", "台語溝通沒問題", "用台語交流很順"] },
+      { key: "mandarin", cat: "comm", label: "國語", p: ["國語溝通很清楚", "國語溝通很順暢", "國語溝通沒問題", "國語說明很清楚", "用國語溝通很順", "國語交流很順利"] },
 
-      { key: "market", cat: "local", label: "行情", p: ["對行情很熟", "行情掌握得很清楚", "行情很清楚"] },
-      { key: "here", cat: "local", label: "這裡", p: (area) => [`對${area}這一帶很熟`, `很了解${area}在地`, `熟悉${area}這一帶`] },
-      { key: "community", cat: "local", label: "社區很熟", p: ["對社區狀況很熟", "社區細節都清楚", "很熟悉社區環境"] },
+      { key: "market", cat: "local", label: "行情", p: ["對行情很熟", "行情掌握得很清楚", "行情很清楚", "對價格行情很了解", "行情分析得很清楚", "對市場行情有掌握"] },
+      { key: "here", cat: "local", label: "這裡", p: (area) => [`對${area}這一帶很熟`, `很了解${area}在地`, `熟悉${area}這一帶`, `對${area}的環境很熟悉`, `${area}這邊很熟`, `對${area}很有概念`] },
+      { key: "community", cat: "local", label: "社區很熟", p: ["對社區狀況很熟", "社區細節都清楚", "很熟悉社區環境", "社區的狀況都很了解", "對社區資訊很熟", "社區資訊掌握得很清楚"] },
 
-      { key: "schedule", cat: "process", label: "配合時間", p: ["約看時間很配合", "看屋時間配合度高", "時間配合得很好"] },
-      { key: "manyviews", cat: "process", label: "帶看多間", p: ["帶我看了不少間", "陪我們多看了幾間", "帶看了好幾間"] },
-      { key: "bargain", cat: "process", label: "幫忙議價", p: ["幫忙議價很用心", "議價時很站在我們這邊", "協助議價很盡力"] },
-      { key: "accompany", cat: "process", label: "全程陪伴", p: ["全程陪伴", "一路陪伴到最後", "過程中一直有陪伴"] },
-      { key: "followup", cat: "process", label: "後續關心", p: ["成交後還有關心", "後續也很關心", "事後還主動關心"] },
-      { key: "trust", cat: "process", label: "值得信任", p: ["讓人很信任", "值得信任", "很可靠"] }
+      { key: "schedule", cat: "process", label: "配合時間", p: ["約看時間很配合", "看屋時間配合度高", "時間配合得很好", "約時間很彈性", "看屋時間都能配合", "時間上都很願意配合"] },
+      { key: "manyviews", cat: "process", label: "帶看多間", p: ["帶我看了不少間", "陪我們多看了幾間", "帶看了好幾間", "一起看了好幾間房子", "陪著看了很多間", "不嫌麻煩多帶我們看幾間"] },
+      { key: "bargain", cat: "process", label: "幫忙議價", p: ["幫忙議價很用心", "議價時很站在我們這邊", "協助議價很盡力", "議價過程很幫忙", "幫我們爭取價格很用心", "談價格時很盡力"] },
+      { key: "accompany", cat: "process", label: "全程陪伴", p: ["全程陪伴", "一路陪伴到最後", "過程中一直有陪伴", "從頭到尾都有陪著我們", "每個步驟都有陪伴", "全程都很有陪伴感"] },
+      { key: "followup", cat: "process", label: "後續關心", p: ["成交後還有關心", "後續也很關心", "事後還主動關心", "交屋後還有關心", "後續追蹤很用心", "後面也持續關心"] },
+      { key: "trust", cat: "process", label: "值得信任", p: ["讓人很信任", "值得信任", "很可靠", "讓人放心", "給人信任感", "讓人覺得很可靠"] }
     ];
     // 台語、國語一起選 → 合成一句
-    const BOTH_LANG = ["台語國語溝通都沒問題", "台語、國語都能溝通", "台語國語都能聊"];
+    const BOTH_LANG = ["台語國語溝通都沒問題", "台語、國語都能溝通", "台語國語都能聊", "台語國語都能順暢溝通", "國台語切換都沒問題", "國台語都能溝通"];
 
     // 依分類產生選項按鈕
     function buildTagChips() {
@@ -719,8 +719,23 @@
     let selectedStore = null;
     let selectedService = null;
     let selectedTags = [];
-    let variantIndex = 0;
+    // 每次打開頁面、每按一次「換個說法」都重新抽一組亂數，順序與說法都會不同
+    function newSeed() {
+      const a = new Uint32Array(1);
+      crypto.getRandomValues(a);
+      return a[0];
+    }
+    function makeRng(seed) {
+      return function () {
+        seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+        let x = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+        x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+        return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    let seed = newSeed();
     const MAX_TAGS = 10;
+    const MIN_TAGS = 3;   // 至少選 3 項：句子才夠不一樣，也更貼近客戶真實經驗
 
     // DOM Elements
     const $ = (id) => document.getElementById(id);
@@ -785,7 +800,7 @@
     }
 
     function generateDraft() {
-      if (!selectedStore || !selectedService || selectedTags.length === 0) {
+      if (!selectedStore || !selectedService || selectedTags.length < MIN_TAGS) {
         reviewTextarea.value = "";
         updateCharCount();
         return;
@@ -794,27 +809,39 @@
       const service = SERVICES[selectedService];
       const chosen = new Set(selectedTags);
       const bothLang = chosen.has("taigi") && chosen.has("mandarin");
+      const rnd = makeRng(seed);
+      const rpick = (list) => list[Math.floor(rnd() * list.length)];
+      const shuffle = (arr) => {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(rnd() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      };
 
-      let idx = 0;
-      const clauses = [];
+      // 每一類合成一小句（類內順序也會打亂），再把各小句的順序打亂
+      let clauses = [];
       CATS.forEach((c) => {
         const phrases = [];
         TAGS.filter((x) => x.cat === c.key && chosen.has(x.key)).forEach((x) => {
           if (bothLang && x.key === "mandarin") return;           // 已合併進台語那一句
           const list = bothLang && x.key === "taigi" ? BOTH_LANG
             : typeof x.p === "function" ? x.p(store.area) : x.p;
-          phrases.push(pick(list, variantIndex + idx));
-          idx += 1;
+          phrases.push(rpick(list));
         });
-        if (phrases.length) clauses.push(phrases.join("、"));
+        if (phrases.length) clauses.push(shuffle(phrases).join("、"));
       });
+      clauses = shuffle(clauses);
 
-      const body = clauses.length > 3
-        ? clauses.slice(0, 3).join("，") + "。" + clauses.slice(3).join("，")
-        : clauses.join("，");
-      const opening = pick(service.openings, variantIndex);
-      const closing = pick(service.closings, variantIndex + 1);
-      reviewTextarea.value = `${opening}${body}，${closing}`;
+      // 小句多時，分成兩句（切在第 2 或第 3 句後）
+      let body;
+      if (clauses.length > 3) {
+        const cut = 2 + Math.floor(rnd() * 2);
+        body = clauses.slice(0, cut).join("，") + "。" + clauses.slice(cut).join("，");
+      } else {
+        body = clauses.join("，");
+      }
+      reviewTextarea.value = `${rpick(service.openings)}${body}，${rpick(service.closings)}`;
       updateCharCount();
     }
 
@@ -926,8 +953,8 @@ ${customerLink()}`;
     });
 
     shuffleBtn.addEventListener("click", () => {
-      if (selectedTags.length === 0) { showToast("請先點選最有感的地方"); return; }
-      variantIndex += 1;
+      if (selectedTags.length < MIN_TAGS) { showToast("請先點選至少 3 項最有感的地方"); return; }
+      seed = newSeed();
       generateDraft();
       showToast("已為您換一種說法 ✨");
     });
@@ -936,14 +963,14 @@ ${customerLink()}`;
 
     copyOnlyBtn.addEventListener("click", async () => {
       const text = reviewTextarea.value.trim();
-      if (!text) { showToast("請先點選最有感的地方"); return; }
+      if (!text) { showToast("請先點選至少 3 項最有感的地方"); return; }
       const ok = await copyText(text);
       showToast(ok ? "✅ 已複製心得文字！" : "請長按上方文字框手動複製");
     });
 
     copyAndGoBtn.addEventListener("click", async () => {
       const text = reviewTextarea.value.trim();
-      if (!text) { showToast("請先點選最有感的地方"); return; }
+      if (!text) { showToast("請先點選至少 3 項最有感的地方"); return; }
       const targetUrl = STORES[selectedStore].url;
       await copyText(text);
 
