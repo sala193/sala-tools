@@ -552,7 +552,7 @@
     <section class="card cust-part" id="tagCard">
       <div class="step-header">
         <h2 class="step-title"><span class="step-num">1</span>最讓您有感的地方</h2>
-        <span class="step-hint">請選 3～10 項</span>
+        <span class="step-hint">請選 4～10 項</span>
       </div>
       <div id="tagGroup"></div>
     </section>
@@ -563,7 +563,7 @@
         <button type="button" class="shuffle-btn" id="shuffleBtn">🎲 換個說法</button>
       </div>
 
-      <textarea id="reviewText" aria-label="評論內容" placeholder="請先在上面點選至少 3 項最有感的地方，這裡會自動整理成一小段話。"></textarea>
+      <textarea id="reviewText" aria-label="評論內容" placeholder="請先在上面點選至少 4 項最有感的地方，這裡會自動整理成一小段話。"></textarea>
 
       <div class="edit-note">
         <span>💡 建議再加一句您自己的經驗（例如看了幾間、哪件事印象最深）</span>
@@ -735,7 +735,7 @@
     }
     let seed = newSeed();
     const MAX_TAGS = 10;
-    const MIN_TAGS = 3;   // 至少選 3 項：句子才夠不一樣，也更貼近客戶真實經驗
+    const MIN_TAGS = 4;   // 至少選 4 項：句子才夠不一樣，也更貼近客戶真實經驗
 
     // DOM Elements
     const $ = (id) => document.getElementById(id);
@@ -953,7 +953,7 @@ ${customerLink()}`;
     });
 
     shuffleBtn.addEventListener("click", () => {
-      if (selectedTags.length < MIN_TAGS) { showToast("請先點選至少 3 項最有感的地方"); return; }
+      if (selectedTags.length < MIN_TAGS) { showToast("請先點選至少 4 項最有感的地方"); return; }
       seed = newSeed();
       generateDraft();
       showToast("已為您換一種說法 ✨");
@@ -963,14 +963,14 @@ ${customerLink()}`;
 
     copyOnlyBtn.addEventListener("click", async () => {
       const text = reviewTextarea.value.trim();
-      if (!text) { showToast("請先點選至少 3 項最有感的地方"); return; }
+      if (!text) { showToast("請先點選至少 4 項最有感的地方"); return; }
       const ok = await copyText(text);
       showToast(ok ? "✅ 已複製心得文字！" : "請長按上方文字框手動複製");
     });
 
     copyAndGoBtn.addEventListener("click", async () => {
       const text = reviewTextarea.value.trim();
-      if (!text) { showToast("請先點選至少 3 項最有感的地方"); return; }
+      if (!text) { showToast("請先點選至少 4 項最有感的地方"); return; }
       const targetUrl = STORES[selectedStore].url;
       await copyText(text);
 
