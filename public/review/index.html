@@ -586,7 +586,7 @@
     <section class="card cust-part" id="tagCard">
       <div class="step-header">
         <h2 class="step-title"><span class="step-num">2</span>最讓您有感的地方</h2>
-        <span class="step-hint">請選 4～6 項</span>
+        <span class="step-hint">請選 1～6 項</span>
       </div>
       <div id="tagGroup"></div>
     </section>
@@ -596,7 +596,7 @@
         <h2 class="step-title"><span class="step-num">3</span>您的評論心得</h2>
       </div>
 
-      <textarea id="reviewText" aria-label="評論內容" placeholder="請先選服務項目，再點選至少 4 項最有感的地方，這裡會自動整理成一小段話。"></textarea>
+      <textarea id="reviewText" aria-label="評論內容" placeholder="請先選服務項目，再點選 1～6 項最有感的地方，這裡會自動整理成一小段話。"></textarea>
 
       <div class="big-actions">
         <button type="button" class="btn-big" id="shuffleBtn">換個說法</button>
@@ -772,7 +772,7 @@
     }
     let seed = newSeed();
     const MAX_TAGS = 6;    // 最多 6 項：句子才不會太長
-    const MIN_TAGS = 4;   // 至少選 4 項：句子才夠不一樣，也更貼近客戶真實經驗
+    const MIN_TAGS = 1;   // 只要選 1 項就能產生；最多 6 項（2026-12-05 她改：原 4～6）
 
     // DOM Elements
     const $ = (id) => document.getElementById(id);
@@ -874,7 +874,7 @@
 
     // 還缺什麼就提醒什麼
     function needMsg() {
-      return !selectedService ? "請先選服務項目" : "請先點選至少 4 項最有感的地方";
+      return !selectedService ? "請先選服務項目" : "請先點選至少 1 項最有感的地方";
     }
 
     function updateCharCount() {}   // 已拿掉字數顯示，保留空函式避免改動其他呼叫處
