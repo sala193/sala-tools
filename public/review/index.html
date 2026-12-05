@@ -596,7 +596,7 @@
         <h2 class="step-title"><span class="step-num">3</span>您的評論心得</h2>
       </div>
 
-      <textarea id="reviewText" aria-label="評論內容" placeholder="請先選服務項目，再點選 1～6 項最有感的地方，這裡會自動整理成一小段話。"></textarea>
+      <textarea id="reviewText" aria-label="評論內容" placeholder="選服務項目，或點選最有感的地方（1～6 項），這裡會自動整理成一小段話。"></textarea>
 
       <div class="big-actions">
         <button type="button" class="btn-big" id="shuffleBtn">換個說法</button>
@@ -826,14 +826,21 @@
       return list[((i % list.length) + list.length) % list.length];
     }
 
+    // 沒選服務項目、只選感受時用的通用開頭與結尾
+    const GENERIC_SERVICE = {
+      openings: ["這次找蔡莎拉服務，", "這次由蔡莎拉協助，", "這次遇到蔡莎拉，", "請蔡莎拉協助處理，", "這次有蔡莎拉服務，", "感謝蔡莎拉的協助，"],
+      closings: ["值得推薦。", "推薦給身邊的朋友。", "有需要還會再找她。", "很開心有她協助。", "推薦給有房產需求的朋友。", "有她協助很放心。"]
+    };
+
     function generateDraft() {
-      if (!selectedStore || !selectedService || selectedTags.length < MIN_TAGS) {
+      // 只要選了服務項目或任何一個感受就能產生；兩樣都沒選才留空
+      if (!selectedStore || (!selectedService && selectedTags.length < MIN_TAGS)) {
         reviewTextarea.value = "";
         updateCharCount();
         return;
       }
       const store = STORES[selectedStore];
-      const service = SERVICES[selectedService];
+      const service = selectedService ? SERVICES[selectedService] : GENERIC_SERVICE;   // 沒選服務項目就用通用開頭結尾
       const chosen = new Set(selectedTags);
       const bothLang = chosen.has("taigi") && chosen.has("mandarin");
       const rnd = makeRng(seed);
@@ -868,13 +875,15 @@
       } else {
         body = clauses.join("，");
       }
-      reviewTextarea.value = `${rpick(service.openings)}${body}，${rpick(service.closings)}`;
+      reviewTextarea.value = body
+        ? `${rpick(service.openings)}${body}，${rpick(service.closings)}`
+        : `${rpick(service.openings)}${rpick(service.closings)}`;       // 只選服務項目：開頭＋結尾
       updateCharCount();
     }
 
     // 還缺什麼就提醒什麼
     function needMsg() {
-      return !selectedService ? "請先選服務項目" : "請先點選至少 1 項最有感的地方";
+      return "請先選服務項目，或點選最有感的地方";
     }
 
     function updateCharCount() {}   // 已拿掉字數顯示，保留空函式避免改動其他呼叫處
@@ -954,7 +963,7 @@
     });
 
     shuffleBtn.addEventListener("click", () => {
-      if (!selectedService || selectedTags.length < MIN_TAGS) { showToast(needMsg()); return; }
+      if (!selectedService && selectedTags.length < MIN_TAGS) { showToast(needMsg()); return; }
       seed = newSeed();
       generateDraft();
       showToast("已為您換一種說法 ✨");
@@ -962,7 +971,7 @@
 
     // 自由修改：游標跳到文字最後面，客戶直接補一句自己的經驗
     $("editBtn").addEventListener("click", () => {
-      if (!selectedService || selectedTags.length < MIN_TAGS) { showToast(needMsg()); return; }
+      if (!selectedService && selectedTags.length < MIN_TAGS) { showToast(needMsg()); return; }
       reviewTextarea.focus();
       const end = reviewTextarea.value.length;
       reviewTextarea.setSelectionRange(end, end);
