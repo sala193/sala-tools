@@ -899,7 +899,7 @@
     }
 
     // 名片圖（只放已有的門市；沒有就不顯示名片區）
-    const CARDS = { jianguo: "/images/review/card-jianguo.jpg" };
+    const CARDS = { jianguo: "/images/review/card-jianguo.jpg", fengming: "/images/review/card-jianguo.jpg" };   // 鳳鳴店名片還沒有，先兩家共用建國這張（2026-12-05 她決定）
     function updateCard() {
       const src = selectedStore ? CARDS[selectedStore] : "";
       $("cardCard").hidden = !src;
