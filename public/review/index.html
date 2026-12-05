@@ -308,6 +308,19 @@
       transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
 
+    .cta-note {
+      margin: 12px 0 0;
+      text-align: center;
+      font-size: 17px;
+      line-height: 1.6;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+    .cta-note strong {
+      background: linear-gradient(transparent 55%, #ffe58a 55%);
+      font-weight: 900;
+    }
+
     .btn-primary:active {
       transform: scale(0.98);
       box-shadow: 0 3px 10px rgba(240, 165, 0, 0.25);
@@ -619,8 +632,9 @@
 
       <div class="cta-wrap">
         <button type="button" class="btn-primary" id="copyAndGoBtn">
-          <span>📋 複製心得 並前往 Google 評論</span>
+          <span>前往並貼到 Google 評論</span>
         </button>
+        <p class="cta-note">依您的真實感受<strong>點選星等</strong>，<br />並在空白欄<strong>長按「貼上」</strong>。</p>
       </div>
 
       <div class="mini-guide">
