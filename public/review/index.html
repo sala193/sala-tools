@@ -364,6 +364,20 @@
     }
 
     /* Toast Modal */
+    .setup-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      background: #1f2a44; color: #fff; padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      box-shadow: 0 -4px 16px rgba(0,0,0,.25);
+    }
+    .setup-bar[hidden] { display: none; }
+    .setup-title { font-size: 13px; line-height: 1.4; margin-bottom: 8px; }
+    .setup-actions { display: flex; gap: 8px; }
+    .setup-btn {
+      flex: 1; border: 0; border-radius: 10px; padding: 12px 8px; font-size: 15px; font-weight: 700;
+      background: #f5c542; color: #222; cursor: pointer;
+    }
+    .setup-btn.line { background: #06C755; color: #fff; }
+    body.is-setup .container { padding-bottom: 110px; }
     .toast {
       position: fixed;
       left: 50%;
@@ -624,6 +638,15 @@
     </footer>
   </div>
 
+  <!-- 莎拉專用：設定模式（網址加 &setup=1）才會出現，客戶看不到 -->
+  <div class="setup-bar" id="setupBar" hidden>
+    <div class="setup-title">設定模式：選好服務項目與感受，再把連結傳給客戶，客戶一打開句子就寫好了</div>
+    <div class="setup-actions">
+      <button type="button" class="setup-btn" id="copyLinkBtn">複製客戶連結</button>
+      <button type="button" class="setup-btn line" id="lineLinkBtn">用 LINE 傳給客戶</button>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div class="toast" id="toast">已複製心得！</div>
 
@@ -756,6 +779,7 @@
     let selectedStore = null;
     let selectedService = null;
     let selectedTags = [];
+    let isSetup = false;   // 莎拉自己用的設定模式（網址加 &setup=1）
     // 每次打開頁面、每按一次「換個說法」都重新抽一組亂數，順序與說法都會不同
     function newSeed() {
       const a = new Uint32Array(1);
@@ -803,6 +827,16 @@
       const v = (params.get("service") || "").toLowerCase();
       const serviceAlias = { viewing: "viewing", buy: "viewing", valuation: "valuation", sell: "valuation", rent: "rent", consult: "consult", deal: "deal" };
       if (serviceAlias[v]) selectedService = serviceAlias[v];
+
+      // &tags=kind,caring 先選好感受（最多 6 項、只收有效的）；&seed=數字 讓句子與莎拉預覽時一模一樣
+      const validTags = new Set(Array.from(tagBtns).map((b) => b.dataset.tag));
+      (params.get("tags") || "").split(",").map((x) => x.trim()).forEach((k) => {
+        if (validTags.has(k) && !selectedTags.includes(k) && selectedTags.length < MAX_TAGS) selectedTags.push(k);
+      });
+      tagBtns.forEach((b) => b.classList.toggle("active", selectedTags.includes(b.dataset.tag)));
+      const sd = parseInt(params.get("seed") || "", 10);
+      if (Number.isFinite(sd) && sd >= 0) seed = sd >>> 0;
+      isSetup = params.get("setup") === "1";
 
       // 有門市就直接給客戶；沒帶門市才出現備用的選門市
       show($("storeCard"), !selectedStore);
@@ -998,8 +1032,33 @@
       overlay.classList.remove("show");
     });
 
+    // ---- 設定模式：把目前選的東西做成客戶連結 ----
+    function buildCustomerLink() {
+      if (!selectedStore || (!selectedService && selectedTags.length < MIN_TAGS)) return "";
+      const q = new URLSearchParams();
+      q.set("store", selectedStore);
+      if (selectedService) q.set("service", selectedService);
+      if (selectedTags.length) q.set("tags", selectedTags.join(","));
+      q.set("seed", String(seed >>> 0));
+      return `${location.origin}${location.pathname}?${q.toString()}`;
+    }
+    $("copyLinkBtn").addEventListener("click", async () => {
+      const link = buildCustomerLink();
+      if (!link) { showToast("請先選門市，再選服務項目或感受"); return; }
+      await copyText(link);
+      showToast("已複製客戶連結");
+    });
+    $("lineLinkBtn").addEventListener("click", () => {
+      const link = buildCustomerLink();
+      if (!link) { showToast("請先選門市，再選服務項目或感受"); return; }
+      const msg = `感謝您給莎拉服務的機會！點這個連結，10 秒完成 Google 評論：
+${link}`;
+      window.open("https://line.me/R/msg/text/?" + encodeURIComponent(msg), "_blank");
+    });
+
     // Init
     initFromURL();
+    if (isSetup) { document.body.classList.add("is-setup"); $("setupBar").hidden = false; }
     generateDraft();
   </script>
 </body>
