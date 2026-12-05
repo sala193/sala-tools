@@ -704,6 +704,7 @@
     // 客戶點選的「真實感受」：30 個、分 5 類。每個選項都是客戶自己才知道的具體經驗，
     // 沒選到的不會出現；每個選項有 3 種說法輪流換。
     const CATS = [
+      { key: "source", label: "怎麼認識莎拉的" },
       { key: "attitude", label: "服務態度" },
       { key: "pro", label: "專業說明" },
       { key: "comm", label: "溝通" },
@@ -711,6 +712,12 @@
       { key: "process", label: "服務過程" }
     ];
     const TAGS = [
+      { key: "src_friend", cat: "source", label: "朋友介紹", p: ["朋友介紹認識的", "經朋友推薦找上她", "是朋友介紹的", "聽朋友推薦才找她", "朋友推薦我們認識", "透過朋友介紹認識"] },
+      { key: "src_591", cat: "source", label: "591 看到", p: ["在591看到她的刊登", "從591認識蔡莎拉", "在591上看到她後聯絡", "因為591的刊登聯絡她", "在591上認識她", "先在591看到她的資訊"] },
+      { key: "src_google", cat: "source", label: "上網搜尋", p: ["上網搜尋找到她", "在Google搜尋到蔡莎拉", "用Google查到她後聯絡", "網路搜尋認識她", "搜尋後找上她", "在網路上找到她"] },
+      { key: "src_walkin", cat: "source", label: "路過門市", p: ["路過店面進去詢問", "經過門市順道進來問", "路過門市認識她", "經過店面走進來聊", "走進門市認識蔡莎拉", "路過門市才認識她"] },
+      { key: "src_social", cat: "source", label: "社群看到", p: ["在社群看到她的貼文", "從社群認識蔡莎拉", "看了她的貼文後聯絡她", "追蹤她的社群後聯絡", "在網路社群上認識她", "看到她的社群分享後找上她"] },
+      { key: "src_again", cat: "source", label: "再次找她", p: ["之前合作過這次又找她", "再次找蔡莎拉協助", "上次合作後這次又找她", "又找蔡莎拉幫忙", "合作過後再次找她", "這次是再度找她"] },
       { key: "kind", cat: "attitude", label: "親切", p: ["人很親切", "待人親切", "態度親切", "相處起來很親切", "給人親切的感覺", "親切好相處"] },
       { key: "bigsis", cat: "attitude", label: "像大姐", p: ["像大姐一樣親切", "有大姐的親切感", "像自己人一樣照顧", "像大姐一樣照顧我們", "親切得像自己人", "有種大姐的溫暖"] },
       { key: "caring", cat: "attitude", label: "貼心", p: ["服務貼心", "做事貼心", "處處貼心", "很多小地方都顧到", "貼心又周到", "設想得很周到"] },
@@ -906,6 +913,7 @@
 
       // 每一類合成一小句（類內順序也會打亂），再把各小句的順序打亂
       let clauses = [];
+      let sourceClause = "";
       CATS.forEach((c) => {
         const phrases = [];
         TAGS.filter((x) => x.cat === c.key && chosen.has(x.key)).forEach((x) => {
@@ -914,9 +922,13 @@
             : typeof x.p === "function" ? x.p(store.area) : x.p;
           phrases.push(rpick(list));
         });
-        if (phrases.length) clauses.push(shuffle(phrases).join("、"));
+        if (phrases.length) {
+          const s = shuffle(phrases).join("、");
+          if (c.key === "source") sourceClause = s; else clauses.push(s);
+        }
       });
       clauses = shuffle(clauses);
+      if (sourceClause) clauses.unshift(sourceClause);   // 先交代怎麼認識，再講感受
 
       // 小句多時，分成兩句（切在第 2 或第 3 句後）
       let body;
@@ -945,7 +957,7 @@
       clearTimeout(showToast._timer);
       showToast._timer = setTimeout(() => {
         toast.classList.remove("show");
-      }, 2400);
+      }, 3200);
     }
 
     async function copyText(text) {
@@ -1033,6 +1045,7 @@
     copyAndGoBtn.addEventListener("click", async () => {
       const text = reviewTextarea.value.trim();
       if (!text) { showToast(needMsg()); return; }
+      if (text.length < 10) { showToast("心得有點短，請點選上面的選項，或寫下您的真實感受"); return; }
       const targetUrl = STORES[selectedStore].url;
       await copyText(text);
 
