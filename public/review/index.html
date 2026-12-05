@@ -391,6 +391,21 @@
     }
     .setup-btn.line { background: #06C755; color: #fff; }
     body.is-setup .container { padding-bottom: 110px; }
+    .remind {
+      margin: 0 0 14px;
+      padding: 14px 12px;
+      border-radius: 12px;
+      background: #fff1f0;
+      border: 2px solid #d92d20;
+      color: #c0262d;
+      font-size: 21px;
+      line-height: 1.5;
+      font-weight: 900;
+      text-align: center;
+    }
+    .remind[hidden] { display: none; }
+    .card.invalid { border: 2px solid #d92d20; box-shadow: 0 0 0 4px rgba(217, 45, 32, 0.15); }
+    .card.invalid textarea { border-color: #d92d20; background: #fff8f7; }
     .toast {
       position: fixed;
       left: 50%;
@@ -615,6 +630,7 @@
         <h2 class="step-title"><span class="step-num">2</span>最讓您有感的地方</h2>
         <span class="step-hint">請選 1～6 項</span>
       </div>
+      <div class="remind" id="remindBox" role="alert" hidden></div>
       <div id="tagGroup"></div>
     </section>
 
@@ -966,7 +982,25 @@
       return "請先選服務項目，或點選最有感的地方";
     }
 
-    function updateCharCount() {}   // 已拿掉字數顯示，保留空函式避免改動其他呼叫處
+    // 心得不夠長時：回到選項區，顯示大字提醒；字夠了就自動收起
+    const REMIND_MSG = "請先點選下面的選項，或寫下您的真實感受（心得至少要有 10 個字）";
+    function remindShort() {
+      const box = $("remindBox");
+      box.textContent = REMIND_MSG;
+      box.hidden = false;
+      $("tagCard").classList.add("invalid");     // 沒填的格子變紅框
+      $("draftCard").classList.add("invalid");
+      $("tagCard").scrollIntoView({ block: "start", behavior: "smooth" });
+    }
+    function updateRemind() {
+      const box = $("remindBox");
+      if (!box.hidden && reviewTextarea.value.trim().length >= 10) {
+        box.hidden = true;
+        $("tagCard").classList.remove("invalid");
+        $("draftCard").classList.remove("invalid");
+      }
+    }
+    function updateCharCount() { updateRemind(); }   // 每次心得變動都檢查提醒要不要收起
 
     function showToast(msg) {
       toast.textContent = msg;
@@ -1061,8 +1095,7 @@
 
     copyAndGoBtn.addEventListener("click", async () => {
       const text = reviewTextarea.value.trim();
-      if (!text) { showToast(needMsg()); return; }
-      if (text.length < 10) { showToast("心得有點短，請點選上面的選項，或寫下您的真實感受"); return; }
+      if (text.length < 10) { remindShort(); return; }   // 沒寫或太短：不能前往，回到選項區並大字提醒
       const targetUrl = STORES[selectedStore].url;
       await copyText(text);
 
@@ -1078,6 +1111,8 @@
       clearTimeout(copyAndGoBtn._timer);
       overlay.classList.remove("show");
     });
+
+    reviewTextarea.addEventListener("input", updateRemind);   // 客戶自己打字也會即時收起提醒
 
     // ---- 設定模式：把目前選的東西做成客戶連結 ----
     function buildCustomerLink() {
