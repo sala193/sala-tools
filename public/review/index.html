@@ -377,6 +377,14 @@
     }
 
     /* Toast Modal */
+    .card[hidden] { display: none; }
+    .card-img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--border); }
+    .card-dl {
+      display: block; margin-top: 12px; text-align: center; text-decoration: none;
+      padding: 14px 16px; border-radius: 14px; font-size: 17px; font-weight: 900;
+      background: #fff; color: var(--ink-dark); border: 2px solid #f0a500;
+    }
+    .card-tip { margin: 8px 0 0; font-size: 13px; color: #6b7280; text-align: center; }
     .setup-bar {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
       background: #1f2a44; color: #fff; padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
@@ -664,6 +672,17 @@
       </div>
     </section>
 
+    <!-- 莎拉名片：客戶可下載（依門市放對應名片，沒有該門市名片就不顯示） -->
+    <section class="card cust-part" id="cardCard" hidden>
+      <div class="step-header">
+        <h2 class="step-title">莎拉的名片</h2>
+        <span class="step-hint">可存到手機</span>
+      </div>
+      <img id="cardImg" class="card-img" alt="蔡莎拉名片" width="1094" height="662" />
+      <a class="card-dl" id="cardDl" href="#" download="蔡莎拉名片.jpg">下載名片</a>
+      <p class="card-tip">手機也可以長按名片圖片，選「儲存圖片」。</p>
+    </section>
+
     <footer class="footer cust-part">
       本頁僅協助快速整理心得文字，星等與內容皆由客戶自由決定與送出。
     </footer>
@@ -888,7 +907,16 @@
       updateServiceUI();
     }
 
+    // 名片圖（只放已有的門市；沒有就不顯示名片區）
+    const CARDS = { jianguo: "/images/review/card-jianguo.jpg" };
+    function updateCard() {
+      const src = selectedStore ? CARDS[selectedStore] : "";
+      $("cardCard").hidden = !src;
+      if (src) { $("cardImg").src = src; $("cardDl").href = src; }
+    }
+
     function updateStoreUI() {
+      updateCard();
       storeBtns.forEach((btn) => btn.classList.toggle("active", btn.dataset.store === selectedStore));
       const url = selectedStore ? STORES[selectedStore].url : "#";
       overlayGoBtn.href = url;
