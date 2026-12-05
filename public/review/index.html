@@ -616,6 +616,7 @@
         <h2 class="step-title"><span class="step-num">1</span>今天的服務項目</h2>
         <span class="step-hint">單選</span>
       </div>
+      <div class="remind" id="remindBox" role="alert" hidden></div>
       <div class="chip-group" id="serviceGroup">
         <button type="button" class="chip" data-service="viewing">帶看</button>
         <button type="button" class="chip" data-service="valuation">估價</button>
@@ -630,7 +631,6 @@
         <h2 class="step-title"><span class="step-num">2</span>最讓您有感的地方</h2>
         <span class="step-hint">請選 1～6 項</span>
       </div>
-      <div class="remind" id="remindBox" role="alert" hidden></div>
       <div id="tagGroup"></div>
     </section>
 
@@ -988,14 +988,16 @@
       const box = $("remindBox");
       box.textContent = REMIND_MSG;
       box.hidden = false;
-      $("tagCard").classList.add("invalid");     // 沒填的格子變紅框
+      $("serviceCard").classList.add("invalid");   // 沒填的格子變紅框
+      $("tagCard").classList.add("invalid");
       $("draftCard").classList.add("invalid");
-      $("tagCard").scrollIntoView({ block: "start", behavior: "smooth" });
+      $("serviceCard").scrollIntoView({ block: "start", behavior: "smooth" });
     }
     function updateRemind() {
       const box = $("remindBox");
       if (!box.hidden && reviewTextarea.value.trim().length >= 10) {
         box.hidden = true;
+        $("serviceCard").classList.remove("invalid");
         $("tagCard").classList.remove("invalid");
         $("draftCard").classList.remove("invalid");
       }
