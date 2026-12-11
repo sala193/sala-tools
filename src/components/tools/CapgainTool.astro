@@ -39,7 +39,7 @@ const holdOptions = [
                 <label><input type="radio" name="sellmode" value="manual" /><span>手動輸入</span></label>
               </div>
               <label class="calc-field" id="cg-sellcost-wrap" hidden style="margin-top:10px;">
-                <span>出售成本金額 <em>萬元・有單據的合計</em></span>
+                <span>出售成本金額 <em>萬元・先帶入成交價 4%，可自行修改</em></span>
                 <input type="number" id="cg-in-sellcost" inputmode="decimal" min="0" step="0.1" placeholder="例如 80" />
               </label>
               <p class="seg-note" id="cg-out-fee-note">系統計算：成交價 3%，上限 30 萬。</p>
@@ -159,6 +159,8 @@ const holdOptions = [
   const SELF_RATE = 0.1;
   const FEE_RATE = 0.03; // 未提示證明時，按成交價 3% 認列
   const FEE_CAP = 300_000; // 上限 30 萬
+  const SELL_PRESET = 0.04; // 「手動輸入」出售成本先帶入的比例：賣出總價 4%（莎拉指定）
+  let sellEdited = false; // 出售成本金額是否被使用者自己改過
 
   const SELF_CONDITIONS =
     '需本人、配偶或未成年子女在該屋設籍並連續居住滿 6 年，交易前 6 年內無出租或營業，且 6 年內未用過此優惠。';
@@ -214,6 +216,10 @@ const holdOptions = [
     // 合計不足成交價 3% 時，稅局按成交價 3%（上限 30 萬）認列。預設模式的出售成本視為沒有單據。
     const manual = (form.querySelector('input[name="sellmode"]:checked') as HTMLInputElement).value === 'manual';
     $('sellcost-wrap').hidden = !manual;
+    // 手動輸入：金額欄先帶入賣出總價的 4%（萬元，留 2 位小數）；她自己改過之後就不再自動帶
+    if (manual && !sellEdited) {
+      input('in-sellcost').value = price > 0 ? String(Math.round((price / 10000) * SELL_PRESET * 100) / 100) : '';
+    }
     const proven = yuan('in-fee') + (manual ? yuan('in-sellcost') : 0);
     const autoFee = Math.min(Math.round(price * FEE_RATE), FEE_CAP);
     const fee = Math.max(proven, autoFee);
@@ -291,6 +297,8 @@ const holdOptions = [
     }
   }
 
+  // 出售成本金額欄被使用者自己改過，就不再用 4% 覆蓋
+  input('in-sellcost').addEventListener('input', () => { sellEdited = true; });
   form.addEventListener('input', update);
   form.addEventListener('change', update);
   form.addEventListener('submit', (e) => e.preventDefault());
