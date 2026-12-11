@@ -389,5 +389,5 @@ body.sheet-open { overflow: hidden; }
 .term-row--dim, .term-sub--dim { opacity: 0.5; }
 
 /* 單坪價格計算機：自己填的數字用粗體藍字，一眼看出哪些是你填的（提示字維持原樣） */
-#unit-price .calc-field input { font-weight: 800; color: var(--gold); }
-#unit-price .calc-field input::placeholder { font-weight: 400; color: #8896A6; }
+#unit-price .calc-field input { font-weight: 800; color: var(--gold); font-size: 1.5rem; height: 46.8px; padding-top: 0; padding-bottom: 0; }
+#unit-price .calc-field input::placeholder { font-weight: 400; font-size: 0.9rem; color: #8896A6; }
