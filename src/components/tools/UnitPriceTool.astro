@@ -175,6 +175,8 @@ import { AGENT, FONT, SHARE_ROOT, today, makeImage, canvasToBlob, shareOrCopy, s
   // 每一間房屋各自的輸入內容，只放在這一頁的記憶體裡，重新整理就清掉
   const houses: House[] = [blank()];
   let cur = 0;
+  // 目前這間房屋在「單價」模式算出的每坪單價（0＝還沒算出來）
+  let lastUnit = 0;
 
   function readForm(): House {
     const h = blank((form.querySelector('input[name="mode"]:checked') as HTMLInputElement).value as Mode);
@@ -279,6 +281,8 @@ import { AGENT, FONT, SHARE_ROOT, today, makeImage, canvasToBlob, shareOrCopy, s
     show('f-unit', mode === 'unit2price');
 
     const c = compute(houses[cur]);
+    // 記住「單價」模式剛算出來的每坪單價，切到「總價」時自動填進去
+    if (mode === 'price2unit') lastUnit = c.ok ? c.unitNet : 0;
     renderCard(c, mode);
     nextBtn.disabled = !c.ok;
     renderFab();
@@ -291,6 +295,7 @@ import { AGENT, FONT, SHARE_ROOT, today, makeImage, canvasToBlob, shareOrCopy, s
   function goTo(i: number) {
     houses[cur] = readForm();
     cur = i;
+    lastUnit = 0; // 換一間房屋，不沿用上一間的單價
     writeForm(houses[cur]);
     syncTitle();
     update();
@@ -504,10 +509,18 @@ import { AGENT, FONT, SHARE_ROOT, today, makeImage, canvasToBlob, shareOrCopy, s
     show('act-image', true);
   }
 
+  // 從「單價」切到「總價」：把剛算出來的每坪單價自動填進「每坪單價」欄（留 4 位小數，算回去總價才不會差）
+  form.querySelectorAll('input[name="mode"]').forEach((r) =>
+    r.addEventListener('change', () => {
+      const mode = (form.querySelector('input[name="mode"]:checked') as HTMLInputElement).value as Mode;
+      if (mode === 'unit2price' && lastUnit > 0) inp('unit').value = String(Math.round(lastUnit * 10000) / 10000);
+    }),
+  );
   form.addEventListener('input', update);
   form.addEventListener('change', update);
   form.addEventListener('submit', (e) => e.preventDefault());
   $('clear').addEventListener('click', () => {
+    lastUnit = 0;
     houses[cur] = blank();
     writeForm(houses[cur]);
     update();
