@@ -72,7 +72,19 @@ const { tools = [] } = Astro.props;
             <div class="result-value"><span id="up-out-main">—</span><small id="up-out-main-unit"></small></div>
             <p class="result-hint" id="up-out-hint">請輸入總價與權狀面積</p>
             <p class="result-line" id="up-out-line" hidden><span id="up-out-line-a"></span> <span class="result-pkg" id="up-out-line-b" hidden></span></p>
-            <p class="result-ratio" id="up-out-net" style="white-space: pre-line" hidden></p>
+            <div class="result-calc" id="up-out-net" hidden>
+              <div class="calc-box">
+                <span class="calc-lab">建物價格</span>
+                <span class="calc-val"><b id="up-net-price"></b> <small>萬</small></span>
+                <span class="calc-sub" id="up-net-price-sub" hidden></span>
+              </div>
+              <span class="calc-op" aria-label="除以">÷</span>
+              <div class="calc-box">
+                <span class="calc-lab">建物坪數</span>
+                <span class="calc-val"><b id="up-net-area"></b> <small>坪</small></span>
+                <span class="calc-sub" id="up-net-area-sub" hidden></span>
+              </div>
+            </div>
             <p class="result-ratio" id="up-out-ratio" hidden></p>
           </div>
 
@@ -263,11 +275,13 @@ import { AGENT, FONT, SHARE_ROOT, today, makeImage, canvasToBlob, shareOrCopy, s
     show('out-line', true);
 
     // 扣車位後的建物價格／建物坪數，就是單價的分子與分母
-    // 寫成算式，例：(1497-180)/(44.29-8.68) 再下一行 1317/35.61；沒有車位就只顯示 1497/44.29
-    const plain = (v: number) => String(Math.round(v * 100) / 100);
-    const hasPkg = c.pkgPrice > 0 || c.pkgArea > 0;
-    const short = `${plain(c.housePrice)}/${plain(c.netArea)}`;
-    setText('out-net', hasPkg ? `(${plain(c.price)}-${plain(c.pkgPrice)})/(${plain(c.netArea + c.pkgArea)}-${plain(c.pkgArea)})\n${short}` : short);
+    // 並排兩個小框：建物價格 ÷ 建物坪數；每個框底下一行小字寫怎麼扣的（沒有車位就不寫）
+    setText('net-price', r2(c.housePrice));
+    setText('net-area', r2(c.netArea));
+    setText('net-price-sub', `${r2(c.price)} − 車位 ${r2(c.pkgPrice)}`);
+    setText('net-area-sub', `${r2(c.netArea + c.pkgArea)} − 車位 ${r2(c.pkgArea)}`);
+    show('net-price-sub', c.pkgPrice > 0);
+    show('net-area-sub', c.pkgArea > 0);
     show('out-net', true);
 
     show('out-ratio', c.ratio !== null);

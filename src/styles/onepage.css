@@ -257,6 +257,16 @@ body.sheet-open { overflow: hidden; }
 
 .result-line { margin: 6px 0 0; font-size: 0.98rem; color: #E3ECF8; line-height: 1.6; }
 .result-pkg { margin-left: 8px; font-size: 0.84rem; color: #A9BDD3; }
+/* 建物價格 ÷ 建物坪數：兩個小框並排，中間一個 ÷ */
+.result-calc { display: flex; align-items: stretch; gap: 8px; margin: 14px 0 0; }
+.result-calc[hidden] { display: none; }
+.calc-box { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.08); }
+.calc-lab { font-size: 0.8rem; color: #A9BDD3; }
+.calc-val { font-size: 0.82rem; color: #A9BDD3; }
+.calc-val b { font-size: 1.25rem; font-weight: 800; color: #fff; }
+.calc-sub { font-size: 0.75rem; color: #A9BDD3; line-height: 1.4; }
+.calc-sub[hidden] { display: none; }
+.calc-op { display: flex; align-items: center; font-size: 1.25rem; color: #A9BDD3; }
 .result-ratio { margin: 2px 0 0; font-size: 0.95rem; color: #E3ECF8; line-height: 1.6; }
 
 .btn-next {
