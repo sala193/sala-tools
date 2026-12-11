@@ -72,6 +72,7 @@ const { tools = [] } = Astro.props;
             <div class="result-value"><span id="up-out-main">—</span><small id="up-out-main-unit"></small></div>
             <p class="result-hint" id="up-out-hint">請輸入總價與權狀面積</p>
             <p class="result-line" id="up-out-line" hidden><span id="up-out-line-a"></span> <span class="result-pkg" id="up-out-line-b" hidden></span></p>
+            <p class="result-ratio" id="up-out-net" hidden></p>
             <p class="result-ratio" id="up-out-ratio" hidden></p>
           </div>
 
@@ -138,6 +139,7 @@ import { AGENT, FONT, SHARE_ROOT, today, makeImage, canvasToBlob, shareOrCopy, s
   type House = Fields & { mode: Mode };
   type Ok = {
     ok: true; mode: Mode; price: number; unitNet: number; pkgPrice: number;
+    housePrice: number; netArea: number; // 扣掉車位後的建物價格（萬）、建物坪數（坪）
     ratio: { pct: number; ping: number } | null;
   };
   type Calc = Ok | { ok: false; hint: string };
@@ -221,7 +223,7 @@ import { AGENT, FONT, SHARE_ROOT, today, makeImage, canvasToBlob, shareOrCopy, s
 
     const publicPing = net - (main + annex);
     const ratio = main > 0 && publicPing >= 0 ? { pct: (publicPing / net) * 100, ping: publicPing } : null;
-    return { ok: true, mode: h.mode, price, unitNet, pkgPrice, ratio };
+    return { ok: true, mode: h.mode, price, unitNet, pkgPrice, housePrice: price - pkgPrice, netArea: net, ratio };
   }
 
   const validRows = (): Row[] => {
@@ -241,6 +243,7 @@ import { AGENT, FONT, SHARE_ROOT, today, makeImage, canvasToBlob, shareOrCopy, s
       setText('out-hint', c.hint);
       show('out-hint', true);
       show('out-line', false);
+      show('out-net', false);
       show('out-ratio', false);
       return;
     }
@@ -258,6 +261,10 @@ import { AGENT, FONT, SHARE_ROOT, today, makeImage, canvasToBlob, shareOrCopy, s
     setText('out-line-b', c.pkgPrice > 0 ? `車位 ${wan(c.pkgPrice)}` : '');
     show('out-line-b', c.pkgPrice > 0);
     show('out-line', true);
+
+    // 扣車位後的建物價格／建物坪數，就是單價的分子與分母
+    setText('out-net', `建物價格 ${wan(c.housePrice)}　÷　建物坪數 ${r2(c.netArea)} 坪（已扣車位）`);
+    show('out-net', true);
 
     show('out-ratio', c.ratio !== null);
     if (c.ratio) setText('out-ratio', `公設比：${c.ratio.pct.toFixed(1)}%（公設約 ${r2(c.ratio.ping)} 坪）`);
