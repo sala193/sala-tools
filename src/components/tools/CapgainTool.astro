@@ -42,7 +42,6 @@ const holdOptions = [
                 <span>出售成本金額 <em>萬元・先帶入成交價 4%，可自行修改</em></span>
                 <input type="number" id="cg-in-sellcost" inputmode="decimal" min="0" step="0.1" placeholder="例如 80" />
               </label>
-              <p class="seg-note" id="cg-out-fee-note">系統計算：成交價 3%，上限 30 萬。</p>
             </fieldset>
             <!-- 土地漲價總數額、前 3 年內損失：先折起來，要填再點開（沒填就當 0） -->
             <details class="calc-more calc-wide" id="cg-more">
@@ -218,27 +217,17 @@ const holdOptions = [
     const price = yuan('in-price');
     const cost = yuan('in-cost');
 
-    // 費用（取得、改良費用＋出售成本）：有單據取單據，
-    // 合計不足成交價 3% 時，稅局按成交價 3%（上限 30 萬）認列。預設模式的出售成本視為沒有單據。
     const manual = (form.querySelector('input[name="sellmode"]:checked') as HTMLInputElement).value === 'manual';
     $('sellcost-wrap').hidden = !manual;
     // 手動輸入：金額欄先帶入賣出總價的 4%（萬元，留 2 位小數）；她自己改過之後就不再自動帶
     if (manual && !sellEdited) {
       input('in-sellcost').value = price > 0 ? String(Math.round((price / 10000) * SELL_PRESET * 100) / 100) : '';
     }
-    const proven = yuan('in-fee') + (manual ? yuan('in-sellcost') : 0);
-    const autoFee = Math.min(Math.round(price * FEE_RATE), FEE_CAP);
-    const fee = Math.max(proven, autoFee);
-    setText(
-      'out-fee-note',
-      price <= 0
-        ? '系統計算：成交價 3%，上限 30 萬。'
-        : proven > autoFee
-          ? `已採用你填的單據金額合計 ${wan(proven)}（超過 3% 認列額）。`
-          : proven > 0
-            ? `你填的金額合計 ${wan(proven)}，不足成交價 3%，稅局改按 3%（上限 30 萬）認列：${money(autoFee)}。`
-            : `系統計算：${money(autoFee)}（成交價 3%，上限 30 萬）。`,
-    );
+    // 費用 ＝ 「取得、改良費用」（成本，上面填的）＋「出售成本」（下面選的），兩個分開算、相加：
+    //   預設：出售成本 ＝ 成交價 3%，上限 30 萬（不包含上面填的取得、改良費用）
+    //   手動輸入：出售成本 ＝ 她填的金額
+    const sellCost = manual ? yuan('in-sellcost') : Math.min(Math.round(price * FEE_RATE), FEE_CAP);
+    const fee = yuan('in-fee') + sellCost;
 
     const needAmounts = price <= 0 || cost <= 0;
     if (needAmounts || !hold) {
