@@ -44,14 +44,20 @@ const holdOptions = [
               </label>
               <p class="seg-note" id="cg-out-fee-note">系統計算：成交價 3%，上限 30 萬。</p>
             </fieldset>
-            <label class="calc-field">
-              <span>土地漲價總數額 <em>萬元</em></span>
-              <input type="number" id="cg-in-land" inputmode="decimal" min="0" step="0.1" placeholder="看土增稅核定資料" />
-            </label>
-            <label class="calc-field">
-              <span>前 3 年內房地合一損失 <em>萬元</em></span>
-              <input type="number" id="cg-in-loss" inputmode="decimal" min="0" step="0.1" placeholder="沒有免填" />
-            </label>
+            <!-- 土地漲價總數額、前 3 年內損失：先折起來，要填再點開（沒填就當 0） -->
+            <details class="calc-more calc-wide" id="cg-more">
+              <summary>土地漲價總數額、前 3 年內損失（選填，點開填寫）</summary>
+              <div class="calc-fields">
+                <label class="calc-field">
+                  <span>土地漲價總數額 <em>萬元</em></span>
+                  <input type="number" id="cg-in-land" inputmode="decimal" min="0" step="0.1" placeholder="看土增稅核定資料" />
+                </label>
+                <label class="calc-field">
+                  <span>前 3 年內房地合一損失 <em>萬元</em></span>
+                  <input type="number" id="cg-in-loss" inputmode="decimal" min="0" step="0.1" placeholder="沒有免填" />
+                </label>
+              </div>
+            </details>
           </div>
 
           <fieldset class="calc-choice">
